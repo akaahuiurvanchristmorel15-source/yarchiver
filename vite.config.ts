@@ -22,4 +22,8 @@ export default defineConfig({
             formVariants: true,
         }),
     ],
+
+    build: {
+        chunkSizeWarningLimit: 1600, //Augmente la limite d'avertissement de taille de chunk
+    }
 });
