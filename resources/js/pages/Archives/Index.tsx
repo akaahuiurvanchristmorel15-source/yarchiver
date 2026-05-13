@@ -49,17 +49,17 @@ interface ArchiveStat {
 }
 
 const statusConfig = {
-    actif: { color: "#4ade80", bg: "rgba(74,222,128,.07)", border: "rgba(74,222,128,.3)", dot: "●", label: "Actif" },
-    archivé: { color: "#C8A97E", bg: "rgba(200,169,126,.07)", border: "rgba(200,169,126,.3)", dot: "◌", label: "Archivé" },
-    confidentiel: { color: "#C87E9B", bg: "rgba(200,126,155,.07)", border: "rgba(200,126,155,.3)", dot: "▲", label: "Confidentiel" },
-    détruit: { color: "var(--muted-foreground)", bg: "rgba(80,80,80,.07)", border: "rgba(80,80,80,.3)", dot: "✕", label: "Détruit" },
+    actif: { color: "var(--success)", bg: "rgba(34,197,94,.07)", border: "rgba(34,197,94,.3)", dot: "●", label: "Actif" },
+    archivé: { color: "var(--primary)", bg: "rgba(59,130,246,.07)", border: "rgba(59,130,246,.3)", dot: "◌", label: "Archivé" },
+    confidentiel: { color: "var(--warning)", bg: "rgba(245,158,11,.07)", border: "rgba(245,158,11,.3)", dot: "▲", label: "Confidentiel" },
+    détruit: { color: "var(--textDark)", bg: "rgba(148,163,184,.07)", border: "rgba(148,163,184,.3)", dot: "✕", label: "Détruit" },
 };
 
 const accessConfig = {
-    public: { color: "#4ade80", label: "Pub" },
-    interne: { color: "#C8A97E", label: "Int" },
-    confidentiel: { color: "#C87E9B", label: "Confid" },
-    secret: { color: "#e05050", label: "Sec" },
+    public: { color: "var(--success)", label: "Pub" },
+    interne: { color: "var(--primary)", label: "Int" },
+    confidentiel: { color: "var(--warning)", label: "Confid" },
+    secret: { color: "var(--danger)", label: "Sec" },
 };
 
 const formatIcon: Record<string, string> = { PDF: "📄", DOCX: "📝", XLSX: "📊", ZIP: "🗜", JPG: "🖼", PNG: "🖼" };
@@ -101,7 +101,7 @@ const getStatConfig = (label: string, defaultIcon: string) => {
         return { icon: '🔴', color: '#f87171' };
     }
 
-    return { icon: defaultIcon || '📊', color: '#C8A97E' };
+    return { icon: defaultIcon || '📊', color: '#3b82f6' };
 };
 
 function StatCard({ val, label, delta, icon, up }: { val: string; label: string; delta: string; icon: string; up: boolean }) {
@@ -124,7 +124,7 @@ function StatCard({ val, label, delta, icon, up }: { val: string; label: string;
                     {delta}
                 </span>
             </div>
-            <div className="font-['Playfair_Display'] text-[32px] sm:text-[30px] text-[var(--foreground)] leading-none mb-1 relative z-10">{val}</div>
+            <div className="font-['Inter'] text-[32px] sm:text-[30px] font-bold text-[var(--foreground)] leading-none mb-1 relative z-10">{val}</div>
             <div className="text-[13px] sm:text-[13px] tracking-[0.18em] uppercase relative z-10" style={{ color: config.color }}>{label}</div>
         </div>
     );
@@ -132,7 +132,7 @@ function StatCard({ val, label, delta, icon, up }: { val: string; label: string;
 
 function FolderCard({ folder, onClick, onDelete }: { folder: Folder; onClick: () => void; onDelete?: () => void }) {
     return (
-        <div className="bg-[var(--card)] rounded-md shadow-md border border-[var(--border)] hover:border-[#C8A97E] transition-all duration-300 group relative overflow-hidden">
+        <div className="bg-[var(--card)] rounded-md shadow-md border border-[var(--border)] hover:border-[#3b82f6] transition-all duration-300 group relative overflow-hidden">
             {onDelete && (
                 <button
                     onClick={(e) => {
@@ -148,13 +148,13 @@ function FolderCard({ folder, onClick, onDelete }: { folder: Folder; onClick: ()
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity"
                     style={{ background: `radial-gradient(circle at 30% 30%, ${folder.color}08 0%, transparent 70%)` }} />
                 <div className="flex items-start justify-between mb-4 relative">
-                    <div className="w-10 h-10 flex items-center justify-center text-xl border border-[var(--border)] group-hover:border-[#C8A97E] transition-colors bg-[var(--background)]">
+                    <div className="w-10 h-10 flex items-center justify-center text-xl border border-[var(--border)] group-hover:border-[#3b82f6] transition-colors bg-[var(--background)]">
                         {folder.icon}
                     </div>
                     <span className="text-[14px] text-[var(--text)] tracking-wide">{folder.lastModified}</span>
                 </div>
                 <div className="relative">
-                    <div className="text-[14px] text-[var(--foreground)] tracking-wide mb-1 group-hover:text-[#C8A97E] transition-colors">{folder.name}</div>
+                    <div className="text-[14px] text-[var(--foreground)] tracking-wide mb-1 group-hover:text-[#3b82f6] transition-colors">{folder.name}</div>
                     <div className="flex items-center gap-3">
                         <span className="text-[14px] text-[var(--text)]">{folder.count} docs</span>
                         <span className="text-[var(--foreground)] text-xs">·</span>
@@ -217,7 +217,7 @@ export default function Index() {
 
     // Folder form state
     const [folderName, setFolderName] = useState("");
-    const [folderColor, setFolderColor] = useState("#C8A97E");
+    const [folderColor, setFolderColor] = useState("#3b82f6");
     const [folderAccess, setFolderAccess] = useState("Interne");
     const [createFolderParentId, setCreateFolderParentId] = useState<string | null>(null);
     const [deleteFolderTarget, setDeleteFolderTarget] = useState<Folder | null>(null);
@@ -387,7 +387,7 @@ export default function Index() {
                 router.reload();
                 setShowModal(null);
                 setFolderName("");
-                setFolderColor("#C8A97E");
+                setFolderColor("#3b82f6");
                 setFolderAccess("Interne");
                 setCreateFolderParentId(null);
             } else {
@@ -468,15 +468,15 @@ export default function Index() {
                 {/* ── Page header ── */}
                 <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 lg:gap-6 mb-8">
                     <div>
-                        <div className="flex items-center gap-2 text-[#C8A97E] text-[13px] tracking-[0.22em] uppercase mb-3">
-                            <span className="w-1 h-1 rounded-full bg-[#C8A97E]" />
+                        <div className="flex items-center gap-2 text-[#3b82f6] text-[13px] tracking-[0.22em] uppercase mb-3">
+                            <span className="w-1 h-1 rounded-full bg-[#3b82f6]" />
                             Gestion documentaire
                         </div>
-                        <h1 className="font-['Playfair_Display'] text-[22px] sm:text-[28px] lg:text-[32px] font-bold text-[var(--foreground)] leading-tight mb-1 break-words">
+                        <h1 className="font-['Inter'] text-[22px] sm:text-[28px] lg:text-[32px] font-bold text-[var(--foreground)] leading-tight mb-1 break-words">
                             {folderStack.length > 0 ? (
-                                <div className="flex items-center gap-2 flex-wrap font-mono font-normal pt-1">
+                                <div className="flex items-center gap-2 flex-wrap font-sans font-normal pt-1">
                                     <button
-                                        className="text-[14px] sm:text-[15px] uppercase tracking-widest px-3 sm:px-4 py-1.5 sm:py-2 border border-[var(--border)] text-[var(--muted-foreground)] hover:border-[#C8A97E] hover:text-[#C8A97E] hover:bg-[#C8A97E]/5 transition-all text-left"
+                                        className="text-[14px] sm:text-[15px] uppercase tracking-widest px-3 sm:px-4 py-1.5 sm:py-2 border border-[var(--border)] text-[var(--muted-foreground)] hover:border-[#3b82f6] hover:text-[#3b82f6] hover:bg-[#3b82f6]/5 transition-all text-left"
                                         onClick={() => setFolderStack([])}
                                     >
                                         Archives
@@ -487,13 +487,13 @@ export default function Index() {
                                             {i < folderStack.length - 1 ? (
                                                 <button
                                                     onClick={() => setFolderStack(prev => prev.slice(0, i + 1))}
-                                                    className="text-[14px] sm:text-[15px] uppercase tracking-widest px-3 sm:px-4 py-1.5 sm:py-2 border border-[var(--border)] text-[var(--muted-foreground)] hover:border-[#C8A97E] hover:text-[#C8A97E] hover:bg-[#C8A97E]/5 transition-all text-left"
+                                                    className="text-[14px] sm:text-[15px] uppercase tracking-widest px-3 sm:px-4 py-1.5 sm:py-2 border border-[var(--border)] text-[var(--muted-foreground)] hover:border-[#3b82f6] hover:text-[#3b82f6] hover:bg-[#3b82f6]/5 transition-all text-left"
                                                 >
                                                     {f.name}
                                                 </button>
                                             ) : (
                                                 <button
-                                                    className="text-[14px] sm:text-[15px] uppercase tracking-widest px-3 sm:px-4 py-1.5 sm:py-2 border border-[#C8A97E] text-[#C8A97E] bg-[#C8A97E]/5 cursor-default text-left"
+                                                    className="text-[14px] sm:text-[15px] uppercase tracking-widest px-3 sm:px-4 py-1.5 sm:py-2 border border-[#3b82f6] text-[#3b82f6] bg-[#3b82f6]/5 cursor-default text-left"
                                                 >
                                                     {f.name}
                                                 </button>
@@ -502,7 +502,7 @@ export default function Index() {
                                     ))}
                                 </div>
                             ) : (
-                                <>Gestion des <em className="text-[#C8A97E] italic">archives</em></>
+                                <>Gestion des <em className="text-[#3b82f6] italic font-normal">archives</em></>
                             )}
                         </h1>
                         <div className="text-[14px] text-[var(--muted-foreground)] tracking-wide">
@@ -512,13 +512,13 @@ export default function Index() {
                     <div className="flex flex-wrap items-center gap-2 lg:gap-3 w-full lg:w-auto lg:justify-end">
                         {selected.size > 0 && (
                             <div className="flex flex-wrap items-center gap-2">
-                                <span className="text-[14px] sm:text-[15px] text-[#C8A97E] border border-[#C8A97E] px-3 py-2">{selected.size} sélectionné{selected.size > 1 ? "s" : ""}</span>
+                                <span className="text-[14px] sm:text-[15px] text-[#3b82f6] border border-[#3b82f6] px-3 py-2">{selected.size} sélectionné{selected.size > 1 ? "s" : ""}</span>
                                 {canExportDocuments && (
-                                    <button onClick={handleDownloadMultiple} className="text-[14px] border border-[var(--border)] px-3 py-2 text-[var(--muted-foreground)] hover:border-[#C8A97E] hover:text-[#C8A97E] transition-all">↓ Télécharger</button>
+                                    <button onClick={handleDownloadMultiple} className="text-[14px] border border-[var(--border)] px-3 py-2 text-[var(--muted-foreground)] hover:border-[#3b82f6] hover:text-[#3b82f6] transition-all">↓ Télécharger</button>
                                 )}
                                 {/* Détruire — admins seulement */}
                                 {isAdmin && (
-                                    <button onClick={() => setShowModal("destroy")} className="text-[14px] border border-[rgba(224,80,80,.3)] px-3 py-2 text-[#e05050] hover:bg-[rgba(224,80,80,.05)] transition-all">✕ Détruire</button>
+                                    <button onClick={() => setShowModal("destroy")} className="text-[14px] border border-[rgba(224,80,80,.3)] px-3 py-2 text-[#ef4444] hover:bg-[rgba(239,68,68,.05)] transition-all">✕ Détruire</button>
                                 )}
                             </div>
                         )}
@@ -526,7 +526,7 @@ export default function Index() {
                         {isGestionnaire && (
                             <button onClick={() => {
                                 setCreateFolderParentId(activeFolder?.id ?? null); setShowModal("folder");
-                            }} className="cursor-pointer text-[14px] sm:text-[15px] border border-[var(--border)] px-3 sm:px-4 py-2 text-[var(--muted-foreground)] hover:border-[#C8A97E] hover:text-[#C8A97E] transition-all tracking-wide whitespace-nowrap">
+                            }} className="cursor-pointer text-[14px] sm:text-[15px] border border-[var(--border)] px-3 sm:px-4 py-2 text-[var(--muted-foreground)] hover:border-[#3b82f6] hover:text-[#3b82f6] transition-all tracking-wide whitespace-nowrap">
                                 {activeFolder ? "+ Sous-dossier" : "+ Dossier"}
                             </button>
                         )}
@@ -534,7 +534,7 @@ export default function Index() {
                         {isGestionnaire && (
                             <button
                                 onClick={() => setShowUploadModal(true)}
-                                className="text-[14px] sm:text-[15px] bg-[#C8A97E] text-[var(--foreground)] px-3 sm:px-5 py-2 sm:py-2.5 hover:opacity-90 transition-opacity tracking-wide flex items-center justify-center gap-1 sm:gap-2 whitespace-nowrap"
+                                className="text-[14px] sm:text-[15px] bg-[#3b82f6] text-white px-3 sm:px-5 py-2 sm:py-2.5 hover:opacity-90 transition-opacity tracking-wide flex items-center justify-center gap-1 sm:gap-2 whitespace-nowrap"
                             >
                                 <span>↑ Déposer un document</span>
                             </button>
@@ -554,11 +554,11 @@ export default function Index() {
                     <div className="flex items-center justify-between mb-5">
                         <div className="flex border border-[var(--border)]">
                             <button onClick={() => setView("folders")} className="px-4 py-2 text-[14px] sm:text-[15px] tracking-widest transition-all"
-                                style={{ background: view === "folders" ? "rgba(200,169,126,.1)" : "transparent", color: view === "folders" ? "#C8A97E" : "var(--muted-foreground)", borderRight: "1px solid var(--border)" }}>
+                                style={{ background: view === "folders" ? "rgba(59,130,246,.1)" : "transparent", color: view === "folders" ? "#3b82f6" : "var(--muted-foreground)", borderRight: "1px solid var(--border)" }}>
                                 ⊞ Dossiers
                             </button>
                             <button onClick={() => setView("list")} className="px-4 py-2 text-[14px] sm:text-[15px] tracking-widest transition-all"
-                                style={{ background: view === "list" ? "rgba(200,169,126,.1)" : "transparent", color: view === "list" ? "#C8A97E" : "var(--muted-foreground)" }}>
+                                style={{ background: view === "list" ? "rgba(59,130,246,.1)" : "transparent", color: view === "list" ? "#3b82f6" : "var(--muted-foreground)" }}>
                                 ☰ Liste
                             </button>
                         </div>
@@ -621,12 +621,12 @@ export default function Index() {
                                 </div>
                                 <span>Statut</span>
                                 <select value={filterStatus} onChange={e => setFilterStatus(e.target.value)}
-                                    className="bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] text-[14px] sm:text-[15px] font-mono px-3 py-1.5 outline-none focus:border-[#C8A97E] w-full sm:w-auto">
+                                    className="bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] text-[14px] sm:text-[15px] font-sans px-3 py-1.5 outline-none focus:border-[#3b82f6] w-full sm:w-auto">
                                     <option>Tous</option><option>actif</option><option>archivé</option><option>confidentiel</option><option>détruit</option>
                                 </select>
                                 <span>Département</span>
                                 <select value={filterDept} onChange={e => setFilterDept(e.target.value)}
-                                    className="bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] text-[14px] sm:text-[15px] font-mono px-3 py-1.5 outline-none focus:border-[#C8A97E] w-full sm:w-auto">
+                                    className="bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] text-[14px] sm:text-[15px] font-sans px-3 py-1.5 outline-none focus:border-[#3b82f6] w-full sm:w-auto">
                                     <option>Tous</option><option>Juridique</option><option>Finance</option><option>Direction</option><option>Informatique</option><option>Achats</option>
                                 </select>
                             </div>
@@ -640,7 +640,7 @@ export default function Index() {
                                     <tr className="hidden lg:table-row border-b border-[var(--border)]" style={{ background: "rgba(255,255,255,.01)" }}>
                                         <th className="w-10 px-4 py-3">
                                             <input type="checkbox" checked={selected.size === filteredArchives.length && filteredArchives.length > 0} onChange={toggleAll}
-                                                className="accent-[#C8A97E]" />
+                                                className="accent-[#3b82f6]" />
                                         </th>
                                         <th className="text-left px-4 py-3 text-[12px] tracking-[0.18em] text-[var(--muted-foreground)] uppercase font-normal">Document</th>
                                         <th className="text-left px-4 py-3 text-[12px] tracking-[0.18em] text-[var(--muted-foreground)] uppercase font-normal">Référence</th>
@@ -670,19 +670,19 @@ export default function Index() {
                                                 <td className="hidden lg:table-cell px-4 py-3" onClick={e => {
                                                     e.stopPropagation(); toggleSelect(a.id);
                                                 }}>
-                                                    <input type="checkbox" checked={isSelected} onChange={() => { }} className="w-4 h-4 accent-[#C8A97E]" />
+                                                    <input type="checkbox" checked={isSelected} onChange={() => { }} className="w-4 h-4 accent-[#3b82f6]" />
                                                 </td>
                                                 <td className="px-4 py-3 block lg:table-cell mb-3 lg:mb-0">
                                                     <div className="flex items-center gap-3">
                                                         <div className="lg:hidden flex items-center gap-2 mb-2">
-                                                            <input type="checkbox" checked={isSelected} onChange={() => toggleSelect(a.id)} className="accent-[#C8A97E]" />
+                                                            <input type="checkbox" checked={isSelected} onChange={() => toggleSelect(a.id)} className="accent-[#3b82f6]" />
                                                         </div>
-                                                        <div className="w-8 h-8 bg-[var(--background)] border border-[var(--border)] flex items-center justify-center text-sm hover:border-[#C8A97E] transition-colors flex-shrink-0">
+                                                        <div className="w-8 h-8 bg-[var(--background)] border border-[var(--border)] flex items-center justify-center text-sm hover:border-[#3b82f6] transition-colors flex-shrink-0">
                                                             {formatIcon[a.format] || "📄"}
                                                         </div>
                                                         <div className="min-w-0">
-                                                            <div className="text-[12px] text-[var(--foreground)] tracking-wide truncate max-w-[240px] hover:text-[#C8A97E] transition-colors flex items-center gap-1.5">
-                                                                {a.isProtected && <span className="text-[#C8A97E] text-[13px]" title="Protégé par mot de passe">🔒</span>}
+                                                            <div className="text-[12px] text-[var(--foreground)] tracking-wide truncate max-w-[240px] hover:text-[#3b82f6] transition-colors flex items-center gap-1.5">
+                                                                {a.isProtected && <span className="text-[#3b82f6] text-[13px]" title="Protégé par mot de passe">🔒</span>}
                                                                 {a.title}
                                                             </div>
                                                             <div className="flex items-center gap-2 mt-0.5">
@@ -700,7 +700,7 @@ export default function Index() {
                                                 <td className="hidden lg:table-cell px-4 py-3 text-[14px] text-[var(--muted-foreground)]">{a.createdAt}</td>
                                                 <td className="hidden lg:table-cell px-4 py-3">
                                                     {a.expiresAt ? (
-                                                        <span className="text-[14px]" style={{ color: a.status === "détruit" ? "var(--muted-foreground)" : "#C87E9B" }}>{a.expiresAt}</span>
+                                                        <span className="text-[14px]" style={{ color: a.status === "détruit" ? "var(--muted-foreground)" : "var(--primary)" }}>{a.expiresAt}</span>
                                                     ) : (
                                                         <span className="text-[14px] text-[var(--foreground)]">—</span>
                                                     )}
@@ -721,18 +721,18 @@ export default function Index() {
                                                         <button onClick={e => {
                                                             e.stopPropagation(); setSelectedArchive(a); setShowModal("detail");
                                                         }}
-                                                            className="text-[14px] border border-[var(--border)] px-2 py-1 text-[var(--muted-foreground)] hover:border-[#C8A97E] hover:text-[#C8A97E] transition-all">Voir</button>
+                                                            className="text-[14px] border border-[var(--border)] px-2 py-1 text-[var(--muted-foreground)] hover:border-[#3b82f6] hover:text-[#3b82f6] transition-all">Voir</button>
                                                         {canExportDocuments && (
                                                             <button onClick={e => {
                                                                 e.stopPropagation(); handleDownloadSingle(a.id);
                                                             }}
-                                                                className="text-[14px] border border-[var(--border)] px-2 py-1 text-[var(--muted-foreground)] hover:border-[#C8A97E] hover:text-[#C8A97E] transition-all">↓</button>
+                                                                className="text-[14px] border border-[var(--border)] px-2 py-1 text-[var(--muted-foreground)] hover:border-[#3b82f6] hover:text-[#3b82f6] transition-all">↓</button>
                                                         )}
                                                         {isAdmin && a.status !== "détruit" && (
                                                             <button onClick={e => {
                                                                 e.stopPropagation(); setSelectedArchive(a); setShowModal("destroy");
                                                             }}
-                                                                className="text-[14px] border border-[rgba(224,80,80,.2)] px-2 py-1 text-[#e05050] hover:bg-[rgba(224,80,80,.05)] transition-all">✕</button>
+                                                                className="text-[14px] border border-[rgba(220,38,38,.2)] px-2 py-1 text-[var(--danger)] hover:bg-[rgba(220,38,38,.05)] transition-all">✕</button>
                                                         )}
                                                     </div>
                                                 </td>
@@ -760,16 +760,16 @@ export default function Index() {
                                                         <div className="flex items-center gap-1 pt-2 border-t border-[var(--border)]">
                                                             <button onClick={e => {
                                                                 e.stopPropagation(); setSelectedArchive(a); setShowModal("detail");
-                                                            }} className="flex-1 text-[13px] border border-[var(--border)] px-2 py-1 text-[var(--muted-foreground)] hover:border-[#C8A97E] hover:text-[#C8A97E] transition-all">Voir</button>
+                                                            }} className="flex-1 text-[13px] border border-[var(--border)] px-2 py-1 text-[var(--muted-foreground)] hover:border-[#3b82f6] hover:text-[#3b82f6] transition-all">Voir</button>
                                                             {canExportDocuments && (
                                                                 <button onClick={e => {
                                                                     e.stopPropagation(); handleDownloadSingle(a.id);
-                                                                }} className="flex-1 text-[13px] border border-[var(--border)] px-2 py-1 text-[var(--muted-foreground)] hover:border-[#C8A97E] hover:text-[#C8A97E] transition-all">↓ Télécharger</button>
+                                                                }} className="flex-1 text-[13px] border border-[var(--border)] px-2 py-1 text-[var(--muted-foreground)] hover:border-[#3b82f6] hover:text-[#3b82f6] transition-all">↓ Télécharger</button>
                                                             )}
                                                             {isAdmin && a.status !== "détruit" && (
                                                                 <button onClick={e => {
                                                                     e.stopPropagation(); setSelectedArchive(a); setShowModal("destroy");
-                                                                }} className="flex-1 text-[13px] border border-[rgba(224,80,80,.2)] px-2 py-1 text-[#e05050] hover:bg-[rgba(224,80,80,.05)] transition-all">✕ Détruire</button>
+                                                                }} className="flex-1 text-[13px] border border-[rgba(220,38,38,.2)] px-2 py-1 text-[var(--danger)] hover:bg-[rgba(220,38,38,.05)] transition-all">✕ Détruire</button>
                                                             )}
                                                         </div>
                                                     </div>
@@ -786,8 +786,8 @@ export default function Index() {
                             <span className="text-[12px] text-[var(--muted-foreground)]">Affichage {filteredArchives.length} sur {pagination?.total ?? archives.length} documents</span>
                             <div className="flex gap-1">
                                 {Array.from({ length: Math.min(pagination?.last_page ?? 1, 5) }, (_, i) => i + 1).map((p) => (
-                                    <button key={p} className="w-7 h-7 border text-[11px] transition-all"
-                                        style={{ borderColor: p === (pagination?.current_page ?? 1) ? "#C8A97E" : "var(--border)", background: p === (pagination?.current_page ?? 1) ? "rgba(200,169,126,.1)" : "transparent", color: p === (pagination?.current_page ?? 1) ? "#C8A97E" : "var(--muted-foreground)" }}>
+                                    <button key={p} className="w-7 h-7 border text-[11px] transition-all font-sans"
+                                        style={{ borderColor: p === (pagination?.current_page ?? 1) ? "#3b82f6" : "var(--border)", background: p === (pagination?.current_page ?? 1) ? "rgba(59,130,246,.1)" : "transparent", color: p === (pagination?.current_page ?? 1) ? "#3b82f6" : "var(--muted-foreground)" }}>
                                         {p}
                                     </button>
                                 ))}
@@ -822,17 +822,17 @@ export default function Index() {
                             setShowModal(null); setCreateFolderParentId(null);
                         }}>Annuler</ModalBtn><ModalBtn primary onClick={handleCreateFolder}>Créer</ModalBtn></>}>
                     <div className="flex flex-col gap-4">
-                        <div><div className="text-[13px] tracking-[0.18em] uppercase text-[var(--muted-foreground)] mb-1.5">Nom du dossier *</div>
-                            <input value={folderName} onChange={(e) => setFolderName(e.target.value)} className="w-full bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] text-[12px] font-mono px-3 py-2.5 outline-none focus:border-[#C8A97E] placeholder:text-[var(--muted-foreground)] placeholder:font-sans placeholder:italic" placeholder="Ex : Marchés 2025" /></div>
+                        <div><div className="text-[11px] tracking-[0.2em] uppercase text-[var(--muted-foreground)] mb-1.5 font-bold">Nom du dossier *</div>
+                            <input value={folderName} onChange={(e) => setFolderName(e.target.value)} className="w-full bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] text-[12px] font-sans px-3 py-2 outline-none focus:border-[#3b82f6] placeholder:text-[var(--muted-foreground)] placeholder:font-sans placeholder:italic" placeholder="Ex : Marchés 2025" /></div>
                         <div><div className="text-[13px] tracking-[0.18em] uppercase text-[var(--muted-foreground)] mb-2">Couleur d'identification</div>
                             <div className="flex gap-2">
-                                {["#C8A97E", "#7E9BC8", "#C87E9B", "#9BC87E", "#888", "#e05050"].map(c => (
+                                {["#3b82f6", "#60a5fa", "#8b5cf6", "#22c55e", "#f59e0b", "#dc2626"].map(c => (
                                     <button key={c} onClick={() => setFolderColor(c)} className="w-7 h-7 border-2 transition-all" style={{ background: c, borderColor: c === folderColor ? "#fff" : "transparent" }} />
                                 ))}
                             </div>
                         </div>
-                        <div><div className="text-[12px] tracking-[0.18em] uppercase text-[var(--muted-foreground)] mb-1.5">Niveau d'accès</div>
-                            <select value={folderAccess} onChange={(e) => setFolderAccess(e.target.value)} className="w-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] text-[12px] font-mono px-3 py-2 outline-none focus:border-[#C8A97E]">
+                        <div><div className="text-[11px] tracking-[0.2em] uppercase text-[var(--muted-foreground)] mb-1.5 font-bold">Niveau d'accès</div>
+                            <select value={folderAccess} onChange={(e) => setFolderAccess(e.target.value)} className="w-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] text-[12px] font-sans px-3 py-2 outline-none focus:border-[#3b82f6]">
                                 <option>Interne</option><option>Public</option><option>Confidentiel</option><option>Secret</option>
                             </select>
                         </div>
@@ -963,7 +963,7 @@ export default function Index() {
                             <div className="text-[10px] tracking-[0.18em] uppercase text-[var(--muted-foreground)] mb-1.5">Mot de passe</div>
                             <input
                                 type="password"
-                                className="w-full bg-[var(--input)] border border-[var(--border)] text-[var(--foreground)] text-[12px] font-mono px-3 py-2.5 outline-none focus:border-[#C8A97E] placeholder:text-[var(--muted-foreground)] placeholder:font-sans placeholder:italic transition-colors"
+                                className="w-full bg-[var(--input)] border border-[var(--border)] text-[var(--foreground)] text-[12px] font-sans px-3 py-2.5 outline-none focus:border-[#3b82f6] placeholder:text-[var(--muted-foreground)] placeholder:font-sans placeholder:italic transition-colors"
                                 placeholder="••••••••"
                                 value={docPassword}
                                 onChange={e => setDocPassword(e.target.value)}
@@ -984,11 +984,11 @@ function ModalShell({ title, onClose, children, footer, wide }: {
     title: string; onClose: () => void; children: React.ReactNode; footer?: React.ReactNode; wide?: boolean;
 }) {
     return (
-        <div className="fixed inset-0 bg-[rgba(0,0,0,.85)] z-50 flex items-center justify-center px-4" onClick={e => e.target === e.currentTarget && onClose()}>
-            <div className="bg-[var(--card)] border border-[var(--border)] flex flex-col min-w-[300px]" style={{ maxWidth: wide ? "90vw" : "85vw", maxHeight: "90vh" }}>
+        <div className="fixed inset-0 bg-[rgba(0,0,0,.85)] z-[9999] flex items-center justify-center px-4" onClick={e => e.target === e.currentTarget && onClose()}>
+            <div className="bg-[var(--card)] border border-[var(--border)] flex flex-col w-full" style={{ maxWidth: wide ? "1100px" : "650px", width: "100%", maxHeight: "95vh" }}>
                 <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-[var(--border)] gap-3">
-                    <span className="text-[12px] sm:text-[13px] text-[var(--foreground)] tracking-wide truncate">{title}</span>
-                    <button onClick={onClose} className="text-[var(--muted-foreground)] hover:text-[#C8A97E] transition-colors text-lg leading-none flex-shrink-0 cursor-pointer">✕</button>
+                    <span className="text-[13px] sm:text-[14px] text-[var(--foreground)] tracking-wide truncate font-bold uppercase">{title}</span>
+                    <button onClick={onClose} className="text-[var(--muted-foreground)] hover:text-[#3b82f6] transition-colors text-lg leading-none flex-shrink-0 cursor-pointer">✕</button>
                 </div>
                 <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 sm:py-5">{children}</div>
                 {footer !== null && footer !== undefined && (
@@ -1002,8 +1002,8 @@ function ModalShell({ title, onClose, children, footer, wide }: {
 function ModalBtn({ children, onClick, primary, danger }: { children: React.ReactNode; onClick?: () => void; primary?: boolean; danger?: boolean }) {
     return (
         <button onClick={onClick}
-            className="text-[10px] sm:text-[11px] px-3 sm:px-5 py-2 tracking-widest font-mono transition-all whitespace-nowrap cursor-pointer"
-            style={primary ? { background: "#C8A97E", color: "var(--foreground)" } : danger ? { border: "1px solid rgba(224,80,80,.4)", color: "#e05050", background: "transparent" } : { border: "1px solid var(--border)", color: "var(--muted-foreground)", background: "transparent" }}>
+            className="text-[10px] sm:text-[11px] px-3 sm:px-5 py-2 tracking-widest font-sans font-bold transition-all whitespace-nowrap cursor-pointer border uppercase"
+            style={primary ? { background: "var(--primary)", color: "white", borderColor: "var(--primary)" } : danger ? { borderColor: "rgba(220,38,38,.4)", color: "var(--danger)", background: "transparent" } : { borderColor: "var(--border)", color: "var(--muted-foreground)", background: "transparent" }}>
             {children}
         </button>
     );

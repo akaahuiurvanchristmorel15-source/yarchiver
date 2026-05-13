@@ -159,7 +159,7 @@ function renderFormattedText(text: string) {
     return parts.map((part, i) => {
         if (part.startsWith("**") && part.endsWith("**")) {
             return (
-                <strong key={i} className="text-[#C8A97E] font-semibold">
+                <strong key={i} className="text-[#3b82f6] font-semibold">
                     {part.slice(2, -2)}
                 </strong>
             );
@@ -231,10 +231,10 @@ export default function Demo() {
         <>
             <Head title="ARCHIVAL-X — Démo interactive" />
 
-            <div className="relative min-h-screen bg-[var(--background)] text-[var(--foreground)] font-mono flex flex-col">
+            <div className="relative min-h-screen bg-[var(--background)] text-[var(--foreground)] font-[Inter,sans-serif] flex flex-col">
                 {/* Grain overlay */}
                 <div
-                    className="fixed inset-0 pointer-events-none z-50 opacity-60"
+                    className="fixed inset-0 pointer-events-none z-[9999] opacity-60"
                     style={{
                         backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E")`,
                     }}
@@ -243,12 +243,12 @@ export default function Demo() {
                 {/* ── Nav ──────────────────────────────────────────────────── */}
                 <nav className="flex justify-between items-center px-6 md:px-16 py-6 border-b border-[var(--border)]">
                     <div className="flex items-center gap-3">
-                        <span className="text-2xl text-[#C8A97E]"><FolderLock /></span>
+                        <span className="text-2xl text-[var(--primary)]"><FolderLock /></span>
                         <span className="text-lg tracking-[0.25em] text-[var(--foreground)]">ARCHIVAL-X</span>
                     </div>
                     <Link
                         href="/"
-                        className="flex items-center gap-2 text-[#C8A97E]/50 text-xs tracking-widest px-5 py-2 hover:text-[#C8A97E] transition-all"
+                        className="flex items-center gap-2 text-[#3b82f6]/50 text-xs tracking-widest px-5 py-2 hover:text-[#3b82f6] transition-all"
                     >
                         <ArrowLeft className="w-4 h-4" />
                         <span className="hidden md:block">Retour à l'accueil</span>
@@ -260,7 +260,7 @@ export default function Demo() {
                     {/* Header */}
                     <div className="text-center mb-8">
                         <div className="inline-flex items-center gap-2 bg-[var(--border)] border border-[var(--border)] rounded-full px-5 py-2 mb-4">
-                            <Bot className="w-4 h-4 text-[#C8A97E]" />
+                            <Bot className="w-4 h-4 text-[#3b82f6]" />
                             <span className="text-xs tracking-widest text-[var(--muted-foreground)] uppercase">
                                 Assistant démo
                             </span>
@@ -281,22 +281,22 @@ export default function Demo() {
                                 className={`flex gap-3 ${msg.role === "user" ? "justify-end" : "justify-start"} animate-fade-up`}
                             >
                                 {msg.role === "bot" && (
-                                    <div className="flex-shrink-0 w-8 h-8 rounded-full bg-[#C8A97E]/10 border border-[#C8A97E]/20 flex items-center justify-center mt-1">
-                                        <Bot className="w-4 h-4 text-[#C8A97E]" />
+                                    <div className="flex-shrink-0 w-8 h-8 rounded-full bg-[#3b82f6]/10 border border-[#3b82f6]/20 flex items-center justify-center mt-1">
+                                        <Bot className="w-4 h-4 text-[#3b82f6]" />
                                     </div>
                                 )}
                                 <div
                                     className={`max-w-[80%] rounded-2xl px-5 py-3.5 text-[13px] leading-relaxed whitespace-pre-line ${
                                         msg.role === "bot"
                                             ? "bg-[#151515] border border-[var(--border)] text-[var(--muted-foreground)]"
-                                            : "bg-[#C8A97E] text-[var(--foreground)]"
+                                            : "bg-[#3b82f6] text-[var(--foreground)]"
                                     }`}
                                 >
                                     {msg.role === "bot" ? renderFormattedText(msg.text) : msg.text}
                                 </div>
                                 {msg.role === "user" && (
-                                    <div className="flex-shrink-0 w-8 h-8 rounded-full bg-[#C8A97E]/20 flex items-center justify-center mt-1">
-                                        <User className="w-4 h-4 text-[#C8A97E]" />
+                                    <div className="flex-shrink-0 w-8 h-8 rounded-full bg-[#3b82f6]/20 flex items-center justify-center mt-1">
+                                        <User className="w-4 h-4 text-[#3b82f6]" />
                                     </div>
                                 )}
                             </div>
@@ -305,13 +305,13 @@ export default function Demo() {
                         {/* Typing indicator */}
                         {isTyping && (
                             <div className="flex gap-3 justify-start">
-                                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-[#C8A97E]/10 border border-[#C8A97E]/20 flex items-center justify-center mt-1">
-                                    <Bot className="w-4 h-4 text-[#C8A97E]" />
+                                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-[#3b82f6]/10 border border-[#3b82f6]/20 flex items-center justify-center mt-1">
+                                    <Bot className="w-4 h-4 text-[#3b82f6]" />
                                 </div>
                                 <div className="bg-[#151515] border border-[var(--border)] rounded-2xl px-5 py-4 flex gap-1.5">
-                                    <span className="w-2 h-2 bg-[#C8A97E]/40 rounded-full animate-bounce [animation-delay:0ms]" />
-                                    <span className="w-2 h-2 bg-[#C8A97E]/40 rounded-full animate-bounce [animation-delay:150ms]" />
-                                    <span className="w-2 h-2 bg-[#C8A97E]/40 rounded-full animate-bounce [animation-delay:300ms]" />
+                                    <span className="w-2 h-2 bg-[#3b82f6]/40 rounded-full animate-bounce [animation-delay:0ms]" />
+                                    <span className="w-2 h-2 bg-[#3b82f6]/40 rounded-full animate-bounce [animation-delay:150ms]" />
+                                    <span className="w-2 h-2 bg-[#3b82f6]/40 rounded-full animate-bounce [animation-delay:300ms]" />
                                 </div>
                             </div>
                         )}
@@ -330,7 +330,7 @@ export default function Demo() {
                                     <button
                                         key={option}
                                         onClick={() => handleOption(option)}
-                                        className="bg-[var(--border)] border border-[var(--border)] text-[var(--muted-foreground)] text-xs tracking-wide px-4 py-2.5 rounded-full hover:border-[#C8A97E] hover:text-[#C8A97E] transition-all duration-200 font-mono"
+                                        className="bg-[var(--border)] border border-[var(--border)] text-[var(--muted-foreground)] text-xs tracking-wide px-4 py-2.5 rounded-full hover:border-[#3b82f6] hover:text-[#3b82f6] transition-all duration-200 font-mono"
                                     >
                                         {option}
                                     </button>
@@ -342,7 +342,7 @@ export default function Demo() {
 
                 {/* ── Footer ───────────────────────────────────────────────── */}
                 <footer className="flex items-center justify-center gap-2 px-6 py-5 border-t border-[var(--border)] text-[11px] text-[var(--foreground)] tracking-wide">
-                    <span className="text-[#C8A97E]"><FolderLock className="w-3 h-3" /></span>
+                    <span className="text-[#3b82f6]"><FolderLock className="w-3 h-3" /></span>
                     ARCHIVAL-X — Démo interactive
                 </footer>
             </div>

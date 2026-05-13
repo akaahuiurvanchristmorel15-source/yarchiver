@@ -1,3 +1,4 @@
+import React from 'react';
 import { createInertiaApp } from '@inertiajs/react';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { initializeTheme } from '@/hooks/use-appearance';
@@ -16,8 +17,8 @@ createInertiaApp({
                 return null;
             case name.startsWith('super-admin/'):
                 return null;
-            case name.startsWith('settings/'):
-                return [AppLayout, SettingsLayout];
+            case name.toLowerCase().startsWith('settings/'):
+                return (page: React.ReactNode) => <AppLayout>{<SettingsLayout>{page}</SettingsLayout>}</AppLayout>;
             // Specialized full-screen editors / viewers keep their own layout
             case name === 'Archives/Viewer':
                 return null;
@@ -32,7 +33,7 @@ createInertiaApp({
         return <TooltipProvider delayDuration={0}>{app}</TooltipProvider>;
     },
     progress: {
-        color: '#4B5563',
+        color: '#3b82f6',
     },
 });
 

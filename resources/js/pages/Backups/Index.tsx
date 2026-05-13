@@ -66,10 +66,10 @@ function ForceDeleteModal({
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm">
-            <div className="bg-[var(--background)] border border-[#e05050] w-full max-w-md mx-4 p-6">
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 backdrop-blur-sm">
+            <div className="bg-[var(--background)] border border-[var(--danger)] w-full max-w-md mx-4 p-6">
                 <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center gap-2 text-[#e05050]">
+                    <div className="flex items-center gap-2 text-[var(--danger)]">
                         <ShieldAlert className="w-4 h-4" />
                         <span className="text-[12px] tracking-widest uppercase">Suppression définitive</span>
                     </div>
@@ -81,10 +81,10 @@ function ForceDeleteModal({
                 <p className="text-[13px] text-[var(--foreground)] mb-1 tracking-wide">
                     Vous êtes sur le point de supprimer définitivement&nbsp;:
                 </p>
-                <p className="text-[13px] text-[#C8A97E] font-mono mb-4">«&nbsp;{doc.title}&nbsp;»</p>
+                <p className="text-[13px] text-[var(--primary)] font-sans font-bold mb-4">«&nbsp;{doc.title}&nbsp;»</p>
                 <p className="text-[11px] text-[var(--muted-foreground)] mb-5 leading-relaxed">
-                    Cette action est <strong className="text-[#e05050]">irréversible</strong>. Le fichier physique sera effacé du serveur.
-                    Tapez <span className="font-mono text-[#e05050]">SUPPRIMER</span> pour confirmer.
+                    Cette action est <strong className="text-[var(--danger)]">irréversible</strong>. Le fichier physique sera effacé du serveur.
+                    Tapez <span className="font-mono text-[var(--danger)]">SUPPRIMER</span> pour confirmer.
                 </p>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
@@ -93,13 +93,13 @@ function ForceDeleteModal({
                         value={confirm}
                         onChange={(e) => setConfirm(e.target.value)}
                         placeholder="SUPPRIMER"
-                        className="w-full bg-[var(--input)] border border-[var(--border)] focus:border-[#e05050] text-[var(--foreground)] px-3 py-2 text-[13px] font-mono tracking-widest outline-none"
+                        className="w-full bg-[var(--input)] border border-[var(--border)] focus:border-[var(--danger)] text-[var(--foreground)] px-3 py-2 text-[13px] font-mono tracking-widest outline-none"
                     />
                     <div className="flex gap-2">
                         <button
                             type="button"
                             onClick={onClose}
-                            className="flex-1 py-2 border border-[var(--border)] text-[var(--muted-foreground)] text-[11px] tracking-widest hover:border-[#C8A97E] hover:text-[#C8A97E] transition-all"
+                            className="flex-1 py-2 border border-[var(--border)] text-[var(--muted-foreground)] text-[11px] tracking-widest hover:border-[#3b82f6] hover:text-[#3b82f6] transition-all"
                         >
                             Annuler
                         </button>
@@ -171,7 +171,7 @@ export default function BackupsIndex({ backups, trashed, longTermArchived }: Pro
                     <button
                         onClick={handleLaunchBackup}
                         disabled={launchingBackup}
-                        className="flex items-center gap-2 bg-[#C8A97E] text-[var(--foreground)] px-4 py-2.5 text-[11px] tracking-widest hover:opacity-90 transition-opacity disabled:opacity-50"
+                        className="flex items-center gap-2 bg-[#3b82f6] text-white px-4 py-2.5 text-[11px] tracking-widest hover:opacity-90 transition-opacity disabled:opacity-50 font-sans font-bold"
                     >
                         <HardDrive className="w-4 h-4" />
                         {launchingBackup ? "En cours..." : "Sauvegarder maintenant"}
@@ -197,7 +197,7 @@ export default function BackupsIndex({ backups, trashed, longTermArchived }: Pro
                             icon: <Archive className="w-4 h-4" />,
                             title: "Archivage longue durée",
                             desc: "Documents expirés depuis > 90 jours automatiquement archivés à 03h00.",
-                            color: "#C8A97E",
+                            color: "#3b82f6",
                         },
                     ].map((item) => (
                         <div key={item.title} className="bg-[var(--background)] border border-[var(--border)] p-4 flex items-start gap-3">
@@ -218,9 +218,9 @@ export default function BackupsIndex({ backups, trashed, longTermArchived }: Pro
                             onClick={() => setActiveTab(tab.key)}
                             className="flex items-center gap-2 px-5 py-3 text-[11px] tracking-widest uppercase transition-all"
                             style={{
-                                color: activeTab === tab.key ? "#C8A97E" : "var(--muted-foreground)",
-                                borderBottom: activeTab === tab.key ? "2px solid #C8A97E" : "2px solid transparent",
-                                background: activeTab === tab.key ? "rgba(200,169,126,0.04)" : "transparent",
+                                color: activeTab === tab.key ? "#3b82f6" : "var(--muted-foreground)",
+                                borderBottom: activeTab === tab.key ? "2px solid #3b82f6" : "2px solid transparent",
+                                background: activeTab === tab.key ? "rgba(59,130,246,0.04)" : "transparent",
                             }}
                         >
                             {tab.icon}
@@ -246,9 +246,9 @@ export default function BackupsIndex({ backups, trashed, longTermArchived }: Pro
                                 {backups.map((backup) => (
                                     <div
                                         key={backup.id}
-                                        className="flex items-center gap-4 p-4 bg-[var(--background)] border border-[var(--border)] hover:border-[#C8A97E] transition-all group"
+                                        className="flex items-center gap-4 p-4 bg-[var(--background)] border border-[var(--border)] hover:border-[#3b82f6] transition-all group"
                                     >
-                                        <HardDrive className="w-5 h-5 text-[var(--foreground)] group-hover:text-[#C8A97E] flex-shrink-0 transition-colors" />
+                                        <HardDrive className="w-5 h-5 text-[var(--foreground)] group-hover:text-[#3b82f6] flex-shrink-0 transition-colors" />
                                         <div className="flex-1 min-w-0">
                                             <p className="text-[13px] text-[var(--foreground)] font-mono tracking-wide mb-0.5">{backup.date_human}</p>
                                             <div className="flex items-center gap-3 text-[10px] text-[var(--muted-foreground)]">
@@ -296,13 +296,12 @@ export default function BackupsIndex({ backups, trashed, longTermArchived }: Pro
                                     {trashed.map((doc) => (
                                         <div
                                             key={doc.id}
-                                            className="flex items-center gap-4 p-4 bg-[var(--background)] border border-[var(--border)] hover:border-[#C8A97E] transition-all group"
+                                            className="flex items-center gap-4 p-4 bg-[var(--background)] border border-[var(--border)] hover:border-[#3b82f6] transition-all group"
                                         >
-                                            <FileArchive className="w-5 h-5 text-[var(--foreground)] group-hover:text-[#C8A97E] flex-shrink-0 transition-colors" />
+                                            <FileArchive className="w-5 h-5 text-[var(--foreground)] group-hover:text-[#3b82f6] flex-shrink-0 transition-colors" />
                                             <div className="flex-1 min-w-0">
-                                                <p className="text-[13px] text-[var(--foreground)] tracking-wide truncate mb-0.5 group-hover:text-[#C8A97E] transition-colors">
+                                                <p className="text-[13px] text-[var(--foreground)] tracking-wide truncate mb-0.5 group-hover:text-[#3b82f6] transition-colors">
                                                     {doc.title}
-                                                    <span className="text-[10px] text-[var(--muted-foreground)] font-mono ml-2">.{doc.file_type}</span>
                                                 </p>
                                                 <p className="text-[10px] text-[var(--muted-foreground)] tracking-widest uppercase">
                                                     {doc.category} · {doc.author} · Supprimé le {doc.deleted_at}
@@ -348,13 +347,12 @@ export default function BackupsIndex({ backups, trashed, longTermArchived }: Pro
                                     {longTermArchived.map((doc) => (
                                         <div
                                             key={doc.id}
-                                            className="flex items-center gap-4 p-4 bg-[var(--background)] border border-[var(--border)] hover:border-[#C8A97E] transition-all group"
+                                            className="flex items-center gap-4 p-4 bg-[var(--background)] border border-[var(--border)] hover:border-[#3b82f6] transition-all group"
                                         >
-                                            <Archive className="w-5 h-5 text-[var(--foreground)] group-hover:text-[#C8A97E] flex-shrink-0 transition-colors" />
+                                            <Archive className="w-5 h-5 text-[var(--foreground)] group-hover:text-[#3b82f6] flex-shrink-0 transition-colors" />
                                             <div className="flex-1 min-w-0">
-                                                <p className="text-[13px] text-[var(--foreground)] tracking-wide truncate mb-0.5 group-hover:text-[#C8A97E] transition-colors">
+                                                <p className="text-[13px] text-[var(--foreground)] tracking-wide truncate mb-0.5 group-hover:text-[#3b82f6] transition-colors">
                                                     {doc.title}
-                                                    <span className="text-[10px] text-[var(--muted-foreground)] font-mono ml-2">.{doc.file_type}</span>
                                                 </p>
                                                 <p className="text-[10px] text-[var(--muted-foreground)] tracking-widest uppercase">
                                                     {doc.category} · {doc.author} · Expiré le {doc.expires_at}
@@ -362,7 +360,7 @@ export default function BackupsIndex({ backups, trashed, longTermArchived }: Pro
                                                 <p className="text-[10px] text-[var(--foreground)] tracking-wide mt-0.5">{doc.archive_reason}</p>
                                             </div>
                                             <div className="flex-shrink-0 text-right">
-                                                <p className="text-[10px] font-mono text-[#C8A97E]">{doc.archived_at}</p>
+                                                <p className="text-[10px] font-sans font-bold text-[#3b82f6]">{doc.archived_at}</p>
                                                 <p className="text-[9px] text-[var(--foreground)] tracking-widest uppercase mt-0.5">Archivé le</p>
                                             </div>
                                         </div>

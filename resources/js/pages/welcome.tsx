@@ -141,164 +141,7 @@ const modalsContent: Record<string, { title: string; content: React.ReactNode }>
     }
 };
 
-// ─── Interactive Background ──────────────────────────────────────────────────────
-function InteractiveBackground() {
-    const canvasRef = useRef<HTMLCanvasElement>(null);
 
-    useEffect(() => {
-        const canvas = canvasRef.current;
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return;
-
-        let animId: number;
-        let particles: any[] = [];
-        const mouse = { x: -1000, y: -1000 };
-
-        const resize = () => {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-            initParticles();
-        };
-
-        const initParticles = () => {
-            particles = [];
-            const numParticles = Math.floor((canvas.width * canvas.height) / 10000); // Slightly more particles
-
-            // Palette colors (Primary, Secondary, Accent)
-            const colors = [
-                { r: 200, g: 169, b: 126 }, // #C8A97E
-                { r: 126, g: 155, b: 200 }, // #7E9BC8
-                { r: 200, g: 126, b: 155 }  // #C87E9B
-            ];
-
-            for (let i = 0; i < numParticles; i++) {
-                particles.push({
-                    x: Math.random() * canvas.width,
-                    y: Math.random() * canvas.height,
-                    vx: (Math.random() - 0.5) * 0.5,
-                    vy: (Math.random() - 0.5) * 0.5,
-                    size: Math.random() * 3 + 1.5, // Bigger particles
-                    color: colors[i % colors.length]
-                });
-            }
-        };
-
-        const handleMouseMove = (e: MouseEvent) => {
-            mouse.x = e.clientX;
-            mouse.y = e.clientY;
-        };
-
-        const handleMouseLeave = () => {
-            mouse.x = -1000;
-            mouse.y = -1000;
-        };
-
-        window.addEventListener("resize", resize);
-        window.addEventListener("mousemove", handleMouseMove);
-        document.body.addEventListener("mouseleave", handleMouseLeave);
-
-        resize();
-
-        const draw = () => {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            particles.forEach((p, index) => {
-                p.x += p.vx;
-                p.y += p.vy;
-
-                // Wrap around edges
-                if (p.x < 0) p.x = canvas.width;
-                if (p.x > canvas.width) p.x = 0;
-                if (p.y < 0) p.y = canvas.height;
-                if (p.y > canvas.height) p.y = 0;
-
-                // Repel from mouse slightly
-                const dx = mouse.x - p.x;
-                const dy = mouse.y - p.y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-                if (dist < 120) {
-                    p.x -= dx * 0.015;
-                    p.y -= dy * 0.015;
-                }
-
-                // Interaction lines
-                for (let j = index + 1; j < particles.length; j++) {
-                    const p2 = particles[j];
-                    const dx2 = p.x - p2.x;
-                    const dy2 = p.y - p2.y;
-                    const dist2 = Math.sqrt(dx2 * dx2 + dy2 * dy2);
-
-                    if (dist2 < 150) { // Connect from further away to see more lines
-                        ctx.beginPath();
-                        const grad = ctx.createLinearGradient(p.x, p.y, p2.x, p2.y);
-                        // Increase opacity to 0.7 max
-                        grad.addColorStop(0, `rgba(${p.color.r}, ${p.color.g}, ${p.color.b}, ${(1 - dist2 / 150) * 0.7})`);
-                        grad.addColorStop(1, `rgba(${p2.color.r}, ${p2.color.g}, ${p2.color.b}, ${(1 - dist2 / 150) * 0.7})`);
-                        ctx.strokeStyle = grad;
-                        ctx.lineWidth = 1.5; // Thicker lines
-                        ctx.moveTo(p.x, p.y);
-                        ctx.lineTo(p2.x, p2.y);
-                        ctx.stroke();
-                        ctx.lineWidth = 1; // Reset
-                    }
-                }
-
-                // Lines connecting to mouse
-                if (dist < 200) {
-                    ctx.beginPath();
-                    ctx.strokeStyle = `rgba(${p.color.r}, ${p.color.g}, ${p.color.b}, ${(1 - dist / 200) * 0.9})`;
-                    ctx.lineWidth = 2; // Thicker mouse lines
-                    ctx.moveTo(p.x, p.y);
-                    ctx.lineTo(mouse.x, mouse.y);
-                    ctx.stroke();
-                    ctx.lineWidth = 1;
-                }
-
-                // Draw dots (fully opaque)
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(${p.color.r}, ${p.color.g}, ${p.color.b}, 1)`;
-                ctx.fill();
-            });
-
-            animId = requestAnimationFrame(draw);
-        };
-        draw();
-
-        return () => {
-            cancelAnimationFrame(animId);
-            window.removeEventListener("resize", resize);
-            window.removeEventListener("mousemove", handleMouseMove);
-            document.body.removeEventListener("mouseleave", handleMouseLeave);
-        };
-    }, []);
-
-    return <canvas ref={canvasRef} className="fixed inset-0 z-0 pointer-events-none opacity-100 mix-blend-multiply" />;
-}
-
-// ─── Component ─────────────────────────────────────────────────────────────────
-
-function MouseGlow() {
-    const ref = useRef<HTMLDivElement>(null);
-    useEffect(() => {
-        const move = (e: MouseEvent) => {
-            if (ref.current) {
-                ref.current.style.transform = `translate3d(${e.clientX - 300}px, ${e.clientY - 300}px, 0)`;
-            }
-        };
-        window.addEventListener('mousemove', move, { passive: true });
-
-        return () => window.removeEventListener('mousemove', move);
-    }, []);
-
-    return (
-        <div
-            ref={ref}
-            className="fixed top-0 left-0 w-[600px] h-[600px] bg-[var(--primary)]/10 rounded-full pointer-events-none blur-[100px] z-0 mix-blend-multiply transition-none ease-out"
-        />
-    );
-}
 
 export default function Welcome() {
     const [activeDocs, setActiveDocs] = useState(0);
@@ -340,25 +183,25 @@ export default function Welcome() {
             <style>
                 {`
 :root {
-  --primary: #C8A97E;
-  --secondary: #7E9BC8;
-  --accent: #C87E9B;
+  --primary: #3b82f6;
+  --secondary: #60a5fa;
+  --accent: #8b5cf6;
   --background: #fff;
-  --text: #000;
-  --textLight: #333;
-  --textGray: #666;
-  --textDark: #999;
-  --backgroundDark: #f5f5f0;
-  --backgroundDarker: #e5e5e5;
-  --backgroundDarkest: #d5d5d5;
-  --border: #ccc;
-  --hover: #aaa;
-  --offWhite: #f5f5f0;
+  --text: #111827;
+  --textLight: #374151;
+  --textGray: #6b7280;
+  --textDark: #9ca3af;
+  --backgroundDark: #f9fafb;
+  --backgroundDarker: #f3f4f6;
+  --backgroundDarkest: #e5e7eb;
+  --border: #e5e7eb;
+  --hover: #d1d5db;
+  --offWhite: #f9fafb;
   --black: #000;
-  --brown: #5a4a35;
-  --gray: #666;
-  --grayLight: #999;
-  --grayDark: #333;
+  --brown: #3b82f6;
+  --gray: #6b7280;
+  --grayLight: #d1d5db;
+  --grayDark: #374151;
 }
 
 @keyframes growUp {
@@ -402,9 +245,8 @@ export default function Welcome() {
 `}
             </style>
 
-            <div className="relative min-h-screen bg-[var(--background)] text-[var(--textLight)] font-mono overflow-x-hidden">
-                <MouseGlow />
-                <InteractiveBackground />
+            <div className="relative min-h-screen bg-[var(--background)] text-[var(--textLight)] font-[Inter,sans-serif] overflow-x-hidden">
+
 
 
                 {/* Grain overlay */}
@@ -445,7 +287,7 @@ export default function Welcome() {
                         </div>
 
                         {/* Headline */}
-                        <h1 className="font-display text-[clamp(40px,6vw,80px)] leading-[1.05] font-bold text-shimmer mb-7 w-fit">
+                        <h1 className="text-[clamp(40px,6vw,80px)] leading-[1.05] font-bold text-[#111827] mb-7 w-fit">
                             Gérez vos archives
                             <br />
                             <em className="italic text-[var(--primary)] not-italic font-bold" style={{ fontStyle: "italic" }}>
@@ -462,7 +304,7 @@ export default function Welcome() {
 
                         {/* CTA Row */}
                         <div className="flex flex-wrap gap-4 items-center mb-14">
-                            <Link href="/register" className="relative overflow-hidden group bg-[var(--primary)] rounded-lg font-bold text-[var(--background)] text-sm tracking-widest px-8 py-4 flex items-center gap-3 transition-transform hover:scale-[1.02] active:scale-95 font-mono shadow-[0_10px_30px_rgba(200,169,126,0.25)] hover:shadow-[0_15px_40px_rgba(200,169,126,0.35)]">
+                            <Link href="/register" className="relative overflow-hidden group bg-[var(--primary)] rounded-lg font-bold text-[var(--background)] text-sm tracking-widest px-8 py-4 flex items-center gap-3 transition-transform hover:scale-[1.02] active:scale-95 shadow-[0_10px_30px_rgba(59,130,246,0.25)] hover:shadow-[0_15px_40px_rgba(59,130,246,0.35)]">
                                 <div className="animate-gloss pointer-events-none" />
                                 <span className="relative z-10 transition-transform group-hover:translate-x-1">Créer un compte</span>
                                 <span className="text-base relative z-10 transform group-hover:translate-x-2 transition-transform">→</span>

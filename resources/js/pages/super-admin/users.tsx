@@ -32,10 +32,10 @@ interface Props {
 // ─── Status config ─────────────────────────────────────────────────────────
 
 const STATUS_CONFIG: Record<UserStatus, { label: string; color: string; bg: string; icon: React.ReactNode }> = {
-    actif: { label: "Actif", color: "#4ade80", bg: "rgba(74,222,128,.1)", icon: <CheckCircle className="w-3.5 h-3.5" /> },
-    en_attente: { label: "En attente", color: "#C8A97E", bg: "rgba(200,169,126,.1)", icon: <Clock className="w-3.5 h-3.5" /> },
-    inactif: { label: "Inactif", color: "#888", bg: "rgba(136,136,136,.1)", icon: <XCircle className="w-3.5 h-3.5" /> },
-    suspendu: { label: "Suspendu", color: "#888", bg: "rgba(136,136,136,.1)", icon: <XCircle className="w-3.5 h-3.5" /> },
+    actif: { label: "Actif", color: "var(--success)", bg: "rgba(34,197,94,.1)", icon: <CheckCircle className="w-3.5 h-3.5" /> },
+    en_attente: { label: "En attente", color: "var(--primary)", bg: "rgba(59,130,246,.1)", icon: <Clock className="w-3.5 h-3.5" /> },
+    inactif: { label: "Inactif", color: "var(--textGray)", bg: "rgba(107,114,128,.1)", icon: <XCircle className="w-3.5 h-3.5" /> },
+    suspendu: { label: "Suspendu", color: "var(--textGray)", bg: "rgba(107,114,128,.1)", icon: <XCircle className="w-3.5 h-3.5" /> },
 };
 
 // ─── Toggle button ─────────────────────────────────────────────────────────
@@ -54,9 +54,9 @@ function ToggleStatusBtn({
     const isLoading = processing === user.id;
 
     const label = isActive ? "Désactiver" : "Activer";
-    const btnColor = isActive ? "#C8A97E" : "#4ade80";
-    const bgColor = isActive ? "rgba(200,169,126,.08)" : "rgba(74,222,128,.08)";
-    const borderColor = isActive ? "rgba(200,169,126,.35)" : "rgba(74,222,128,.35)";
+    const btnColor = isActive ? "var(--primary)" : "var(--success)";
+    const bgColor = isActive ? "rgba(59,130,246,.08)" : "rgba(34,197,94,.08)";
+    const borderColor = isActive ? "rgba(59,130,246,.35)" : "rgba(34,197,94,.35)";
 
     return (
         <button
@@ -119,22 +119,22 @@ export default function SuperAdminUsers({ users, stats, flash }: Props) {
         <>
             <Head title="ARCHIVAL-X — Gestion des accès" />
 
-            <div className="sa-users-page min-h-screen text-[var(--foreground)] font-mono">
+            <div className="sa-users-page min-h-screen text-[var(--foreground)] font-sans">
 
                 {/* Background */}
                 <div className="fixed inset-0 z-0" style={{ background: "rgba(255,255,255,1)" }} />
-                <div className="fixed inset-0 z-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 60% 40% at 50% 20%, rgba(200,169,126,0.08) 0%, transparent 70%)" }} />
+                <div className="fixed inset-0 z-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 60% 40% at 50% 20%, rgba(59,130,246,0.06) 0%, transparent 70%)" }} />
 
                 {/* Nav */}
                 <nav className="relative z-20 border-b border-[var(--border)] bg-white/90 backdrop-blur-sm">
                     <div className="flex items-center justify-between px-6 md:px-10 py-4">
                         <div className="flex items-center gap-4">
-                            <Link href="/dashboard" className="flex items-center gap-2 text-[var(--foreground)]/40 hover:text-[var(--foreground)] text-[13px] tracking-widest transition-colors">
-                                <span className="text-xl text-[#C8A97E]"><FolderLock /></span>
+                            <Link href="/dashboard" className="flex items-center gap-2 text-[var(--foreground)]/40 hover:text-[var(--foreground)] text-[13px] tracking-widest transition-colors no-underline">
+                                <span className="text-xl text-[#3b82f6]"><FolderLock /></span>
                                 <span className="hidden md:block">ARCHIVAL-X</span>
                             </Link>
                             <ChevronRight className="w-3 h-3 text-[var(--foreground)]" />
-                            <div className="flex items-center gap-2 text-xs tracking-widest text-[#C8A97E]">
+                            <div className="flex items-center gap-2 text-xs tracking-widest text-[#3b82f6]">
                                 <Shield className="w-3.5 h-3.5" />
                                 GESTION DES ACCÈS
                             </div>
@@ -144,14 +144,14 @@ export default function SuperAdminUsers({ users, stats, flash }: Props) {
                             <span className="text-[13px] text-[var(--muted-foreground)] hidden md:block">
                                 {superAdmin.name} {superAdmin.last_name}
                             </span>
-                            <span className="text-[13px] border border-[#C8A97E]/30 text-[#C8A97E]/70 px-2 py-1 tracking-widest">
+                            <span className="text-[13px] border border-[#3b82f6]/30 text-[#3b82f6]/70 px-2 py-1 tracking-widest">
                                 SUPER ADMIN
                             </span>
                             <Link
                                 href="/dashboard"
                                 method="get"
                                 as="button"
-                                className="flex items-center gap-1.5 text-[13px] text-[var(--muted-foreground)] hover:text-[#C8A97E] tracking-widest transition-colors"
+                                className="flex items-center gap-1.5 text-[13px] text-[var(--muted-foreground)] hover:text-[#3b82f6] tracking-widest transition-colors no-underline"
                             >
                                 <LogOut className="w-3 h-3" />
                                 <span className="hidden md:block">DASHBOARD</span>
@@ -164,7 +164,7 @@ export default function SuperAdminUsers({ users, stats, flash }: Props) {
 
                     {/* Flash message */}
                     {flash?.success && (
-                        <div className="flex items-center gap-3 border border-[#4ade80]/30 bg-[#4ade80]/5 px-4 py-3 mb-6 text-[12px] text-[#4ade80] tracking-wide">
+                        <div className="flex items-center gap-3 border border-[#10b981]/30 bg-[#10b981]/5 px-4 py-3 mb-6 text-[12px] text-[#10b981] tracking-wide">
                             <CheckCircle className="w-4 h-4 flex-shrink-0" />
                             {flash.success}
                         </div>
@@ -172,12 +172,12 @@ export default function SuperAdminUsers({ users, stats, flash }: Props) {
 
                     {/* Header */}
                     <div className="mb-8">
-                        <div className="flex items-center gap-2 text-[#C8A97E] text-[11px] tracking-[0.2em] uppercase mb-3">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#C8A97E] sa-blink" />
+                        <div className="flex items-center gap-2 text-[#3b82f6] text-[11px] tracking-[0.2em] uppercase mb-3">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#3b82f6] sa-blink" />
                             Contrôle des accès utilisateurs
                         </div>
-                        <h1 className="text-4xl md:text-5xl font-bold text-[var(--foreground)]" style={{ fontFamily: "'Playfair Display', serif" }}>
-                            Gestion des <em className="text-[#C8A97E]" style={{ fontStyle: "italic" }}>Connexions</em>
+                        <h1 className="text-4xl md:text-5xl font-bold text-[var(--foreground)]" style={{ fontFamily: "'Inter', sans-serif" }}>
+                            Gestion des <em className="text-[#3b82f6] not-italic">Connexions</em>
                         </h1>
                         <p className="text-[13px] text-[var(--muted-foreground)] mt-2 tracking-wide">
                             Activez ou désactivez l'accès de chaque utilisateur à la plateforme.
@@ -188,31 +188,31 @@ export default function SuperAdminUsers({ users, stats, flash }: Props) {
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
                         {[
                             { label: "Total", val: stats.total, color: "#0157e2ff", bg: "rgba(59,130,246,0.1)", icon: <Users className="w-8 h-8" /> },
-                            { label: "Actifs", val: stats.active, color: "#02c94bff", bg: "rgba(74,222,128,0.1)", icon: <CheckCircle className="w-8 h-8" /> },
-                            { label: "En attente", val: stats.pending, color: "#ffa11dff", bg: "rgba(200,169,126,0.1)", icon: <Clock className="w-8 h-8" /> },
-                            { label: "Inactifs", val: stats.inactive, color: "#ff0000ff", bg: "rgba(136,136,136,0.1)", icon: <XCircle className="w-8 h-8" /> },
+                            { label: "Actifs", val: stats.active, color: "#10b981", bg: "rgba(16,185,129,0.1)", icon: <CheckCircle className="w-8 h-8" /> },
+                            { label: "En attente", val: stats.pending, color: "#3b82f6", bg: "rgba(59,130,246,0.1)", icon: <Clock className="w-8 h-8" /> },
+                            { label: "Inactifs", val: stats.inactive, color: "#ef4444", bg: "rgba(239,68,68,0.1)", icon: <XCircle className="w-8 h-8" /> },
                         ].map((s) => (
                             <div key={s.label} className="border p-4 rounded-md transition-all hover:-translate-y-0.5" style={{ backgroundColor: s.bg, borderColor: s.color + '40' }}>
                                 <div className="flex items-center justify-between mb-2">
                                     <span className="text-[13px] tracking-widest uppercase font-bold" style={{ color: s.color }}>{s.label}</span>
                                     <span style={{ color: s.color }}>{s.icon}</span>
                                 </div>
-                                <div className="text-4xl font-bold font-mono" style={{ color: s.color }}>{s.val}</div>
+                                <div className="text-4xl font-bold font-sans" style={{ color: s.color }}>{s.val}</div>
                             </div>
                         ))}
                     </div>
 
                     {/* Pending alert banner */}
                     {pending.length > 0 && (
-                        <div className="flex items-center justify-between border border-[#C8A97E]/30 bg-[#C8A97E]/5 px-4 py-3 mb-6">
-                            <div className="flex items-center gap-2 text-[12px] text-[#C8A97E] tracking-wide">
+                        <div className="flex items-center justify-between border border-[#3b82f6]/30 bg-[#3b82f6]/5 px-4 py-3 mb-6">
+                            <div className="flex items-center gap-2 text-[12px] text-[#3b82f6] tracking-wide">
                                 <Clock className="w-4 h-4 flex-shrink-0" />
                                 <strong>{pending.length} compte{pending.length > 1 ? "s" : ""}</strong>&nbsp;
                                 en attente d'activation
                             </div>
                             <button
                                 onClick={() => setFilterStatus("en_attente")}
-                                className="text-[11px] text-[#C8A97E] hover:underline tracking-widest"
+                                className="text-[11px] text-[#3b82f6] hover:underline tracking-widest"
                             >
                                 VOIR →
                             </button>
@@ -229,7 +229,7 @@ export default function SuperAdminUsers({ users, stats, flash }: Props) {
                                 placeholder="Rechercher un utilisateur…"
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
-                                className="w-full bg-[var(--input)] border border-[var(--border)] text-[var(--foreground)] text-sm font-mono pl-9 pr-4 py-2.5 outline-none focus:border-[#C8A97E]/40 placeholder:text-[var(--muted-foreground)] placeholder:font-sans placeholder:italic tracking-wide transition-colors"
+                                className="w-full bg-[var(--input)] border border-[var(--border)] text-[var(--foreground)] text-sm font-sans pl-9 pr-4 py-2.5 outline-none focus:border-[#3b82f6]/40 placeholder:text-[var(--muted-foreground)] placeholder:font-sans placeholder:italic tracking-wide transition-colors"
                             />
                         </div>
 
@@ -241,9 +241,9 @@ export default function SuperAdminUsers({ users, stats, flash }: Props) {
                                     onClick={() => setFilterStatus(s)}
                                     className="px-3 py-2 text-[11px] tracking-widest border transition-all"
                                     style={{
-                                        borderColor: filterStatus === s ? "#C8A97E" : "#2a0a0a",
-                                        color: filterStatus === s ? "#C8A97E" : "var(--muted-foreground)",
-                                        background: filterStatus === s ? "rgba(200,169,126,.08)" : "transparent",
+                                        borderColor: filterStatus === s ? "#3b82f6" : "rgba(128,128,128,0.2)",
+                                        color: filterStatus === s ? "#3b82f6" : "var(--muted-foreground)",
+                                        background: filterStatus === s ? "rgba(59,130,246,.08)" : "transparent",
                                     }}
                                 >
                                     {s === "all" ? "TOUS" : s.replace("_", " ").toUpperCase()}
@@ -274,7 +274,7 @@ export default function SuperAdminUsers({ users, stats, flash }: Props) {
                                 return (
                                     <div
                                         key={user.id}
-                                        className="flex flex-wrap items-center justify-between md:grid md:grid-cols-12 gap-3 md:gap-4 px-4 md:px-5 py-4 border-b border-[#1a0808] transition-colors hover:bg-[var(--background)]"
+                                        className="flex flex-wrap items-center justify-between md:grid md:grid-cols-12 gap-3 md:gap-4 px-4 md:px-5 py-4 border-b border-[var(--border)] transition-colors hover:bg-[var(--background)]"
                                         style={{ animationDelay: `${i * 30}ms` }}
                                     >
                                         {/* User */}
@@ -282,7 +282,7 @@ export default function SuperAdminUsers({ users, stats, flash }: Props) {
                                             <div className="flex items-center gap-3">
                                                 <div
                                                     className="w-8 h-8 flex items-center justify-center text-[11px] font-bold flex-shrink-0"
-                                                    style={{ background: "rgba(200,169,126,.1)", border: "1px solid rgba(200,169,126,.2)", color: "var(--muted-foreground)" }}
+                                                    style={{ background: "rgba(59,130,246,.1)", border: "1px solid rgba(59,130,246,.2)", color: "#3b82f6" }}
                                                 >
                                                     {user.firstName[0]}{user.lastName[0]}
                                                 </div>
@@ -335,8 +335,8 @@ export default function SuperAdminUsers({ users, stats, flash }: Props) {
                 </div>
 
                 <style>{`
-                    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Mono:wght@300;400&display=swap');
-                    .sa-users-page { font-family: 'DM Mono', monospace; }
+                    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+                    .sa-users-page { font-family: 'Inter', sans-serif; }
 
                     @keyframes saBlink {
                         0%, 100% { opacity: 1; }

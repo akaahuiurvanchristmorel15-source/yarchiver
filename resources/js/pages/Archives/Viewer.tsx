@@ -85,49 +85,49 @@ const fileTypeConfig: Record<
     pdf: {
         icon: <FileText className="w-5 h-5" />,
         label: "Document PDF",
-        color: "#e05050",
+        color: "var(--danger)",
         previewable: true,
     },
     doc: {
         icon: <FileText className="w-5 h-5" />,
         label: "Document Word",
-        color: "#4a90d9",
+        color: "var(--info)",
         previewable: true,
     },
     docx: {
         icon: <FileText className="w-5 h-5" />,
         label: "Document Word",
-        color: "#4a90d9",
+        color: "var(--info)",
         previewable: true,
     },
     xls: {
         icon: <Table className="w-5 h-5" />,
-        label: "Feuille de calcul",
-        color: "#4ade80",
+        label: "Classeur Excel",
+        color: "var(--success)",
         previewable: false,
     },
     xlsx: {
         icon: <Table className="w-5 h-5" />,
-        label: "Feuille de calcul",
-        color: "#4ade80",
+        label: "Classeur Excel",
+        color: "var(--success)",
         previewable: false,
     },
     jpg: {
         icon: <Image className="w-5 h-5" />,
         label: "Image JPEG",
-        color: "#C8A97E",
+        color: "var(--warning)",
         previewable: true,
     },
     jpeg: {
         icon: <Image className="w-5 h-5" />,
         label: "Image JPEG",
-        color: "#C8A97E",
+        color: "var(--warning)",
         previewable: true,
     },
     png: {
         icon: <Image className="w-5 h-5" />,
         label: "Image PNG",
-        color: "#C87E9B",
+        color: "#6366f1",
         previewable: true,
     },
 };
@@ -213,7 +213,7 @@ export default function Viewer() {
                     <div className="flex items-center gap-3 min-w-0">
                         <Link
                             href="/documents"
-                            className="flex items-center gap-2 text-[var(--muted-foreground)] hover:text-[#C8A97E] transition-colors no-underline"
+                            className="flex items-center gap-2 text-[var(--muted-foreground)] hover:text-[#3b82f6] transition-colors no-underline"
                         >
                             <ArrowLeft className="w-4 h-4" />
                             <span className="text-[11px] tracking-widest uppercase hidden sm:inline">
@@ -248,7 +248,7 @@ export default function Viewer() {
                             <>
                                 <button
                                     onClick={handleZoomOut}
-                                    className="w-8 h-8 border border-[var(--border)] flex items-center justify-center text-[var(--muted-foreground)] hover:text-[#C8A97E] hover:border-[#C8A97E] transition-all"
+                                    className="w-8 h-8 border border-[var(--border)] flex items-center justify-center text-[var(--muted-foreground)] hover:text-[#3b82f6] hover:border-[#3b82f6] transition-all"
                                     title="Dézoomer"
                                 >
                                     <ZoomOut className="w-3.5 h-3.5" />
@@ -258,14 +258,14 @@ export default function Viewer() {
                                 </span>
                                 <button
                                     onClick={handleZoomIn}
-                                    className="w-8 h-8 border border-[var(--border)] flex items-center justify-center text-[var(--muted-foreground)] hover:text-[#C8A97E] hover:border-[#C8A97E] transition-all"
+                                    className="w-8 h-8 border border-[var(--border)] flex items-center justify-center text-[var(--muted-foreground)] hover:text-[#3b82f6] hover:border-[#3b82f6] transition-all"
                                     title="Zoomer"
                                 >
                                     <ZoomIn className="w-3.5 h-3.5" />
                                 </button>
                                 <button
                                     onClick={handleRotate}
-                                    className="w-8 h-8 border border-[var(--border)] flex items-center justify-center text-[var(--muted-foreground)] hover:text-[#C8A97E] hover:border-[#C8A97E] transition-all"
+                                    className="w-8 h-8 border border-[var(--border)] flex items-center justify-center text-[var(--muted-foreground)] hover:text-[#3b82f6] hover:border-[#3b82f6] transition-all"
                                     title="Pivoter"
                                 >
                                     <RotateCw className="w-3.5 h-3.5" />
@@ -275,7 +275,7 @@ export default function Viewer() {
 
                         <button
                             onClick={handleFullscreen}
-                            className="w-8 h-8 border border-[var(--border)] flex items-center justify-center text-[var(--muted-foreground)] hover:text-[#C8A97E] hover:border-[#C8A97E] transition-all"
+                            className="w-8 h-8 border border-[var(--border)] flex items-center justify-center text-[var(--muted-foreground)] hover:text-[#3b82f6] hover:border-[#3b82f6] transition-all"
                             title="Plein écran"
                         >
                             <Maximize2 className="w-3.5 h-3.5" />
@@ -285,14 +285,14 @@ export default function Viewer() {
 
                         <button
                             onClick={() => setSidebarOpen(!sidebarOpen)}
-                            className="h-8 border border-[var(--border)] flex items-center gap-1.5 px-3 text-[var(--muted-foreground)] hover:text-[#C8A97E] hover:border-[#C8A97E] transition-all text-[10px] tracking-widest"
+                            className="h-8 border border-[var(--border)] flex items-center gap-1.5 px-3 text-[var(--muted-foreground)] hover:text-[#3b82f6] hover:border-[#3b82f6] transition-all text-[10px] tracking-widest"
                         >
                             ☰ <span className="hidden sm:inline">Détails</span>
                         </button>
 
                         <button
                             onClick={handleDownload}
-                            className="h-8 bg-[#C8A97E] text-[var(--foreground)] flex items-center gap-1.5 px-3 sm:px-4 hover:opacity-90 transition-opacity text-[10px] sm:text-[11px] tracking-widest"
+                            className="h-8 bg-[#3b82f6] text-white flex items-center gap-1.5 px-3 sm:px-4 hover:opacity-90 transition-opacity text-[10px] sm:text-[11px] tracking-widest"
                         >
                             <Download className="w-3.5 h-3.5" />
                             <span className="hidden sm:inline">Télécharger</span>
@@ -326,8 +326,8 @@ export default function Viewer() {
                                                 top: `${row * 14 + 5}%`,
                                                 left: `${col * 22 + 2}%`,
                                                 transform: "rotate(-30deg)",
-                                                opacity: 0.06,
-                                                color: doc.sensitivity_level === "secret" ? "#e05050" : "#C8A97E",
+                                                opacity: 0.08,
+                                                color: doc.sensitivity_level === "secret" ? "#ef4444" : doc.sensitivity_level === "confidentiel" ? "#6366f1" : "#3b82f6",
                                                 letterSpacing: "0.15em",
                                             }}
                                         >
@@ -383,17 +383,17 @@ export default function Viewer() {
                                     >
                                         {docxLoading && (
                                             <div className="flex flex-col items-center justify-center h-full gap-4 text-[var(--muted-foreground)]">
-                                                <Loader2 className="w-8 h-8 animate-spin text-[#4a90d9]" />
-                                                <span className="text-[13px] tracking-wide font-mono">Chargement du document…</span>
+                                                <Loader2 className="w-8 h-8 animate-spin text-[#3b82f6]" />
+                                                <span className="text-[13px] tracking-wide font-sans">Chargement du document…</span>
                                             </div>
                                         )}
                                         {docxError && !docxLoading && (
                                             <div className="flex flex-col items-center justify-center h-full gap-4">
-                                                <AlertCircle className="w-10 h-10 text-[#e05050]" />
-                                                <span className="text-[13px] text-[var(--muted-foreground)] font-mono">{docxError}</span>
+                                                <AlertCircle className="w-10 h-10 text-[#ef4444]" />
+                                                <span className="text-[13px] text-[var(--muted-foreground)] font-sans">{docxError}</span>
                                                 <button
                                                     onClick={handleDownload}
-                                                    className="flex items-center gap-2 bg-[#4a90d9] text-white text-[12px] tracking-wide px-5 py-2.5 hover:opacity-90 transition-opacity font-mono"
+                                                    className="flex items-center gap-2 bg-[#3b82f6] text-white text-[12px] tracking-wide px-5 py-2.5 hover:opacity-90 transition-opacity font-sans"
                                                 >
                                                     <Download className="w-4 h-4" />
                                                     Télécharger le fichier
@@ -452,14 +452,14 @@ export default function Viewer() {
                                 <div className="flex items-center gap-3">
                                     <button
                                         onClick={handleDownload}
-                                        className="flex items-center gap-2 bg-[#C8A97E] text-[var(--foreground)] text-[12px] tracking-[0.15em] px-6 py-3 hover:opacity-90 transition-opacity font-mono"
+                                        className="flex items-center gap-2 bg-[#3b82f6] text-white text-[12px] tracking-[0.15em] px-6 py-3 hover:opacity-90 transition-opacity font-sans font-bold"
                                     >
                                         <Download className="w-4 h-4" />
                                         Télécharger le fichier
                                     </button>
                                     <Link
                                         href="/documents"
-                                        className="flex items-center gap-2 border border-[var(--border)] text-[var(--muted-foreground)] text-[12px] tracking-[0.15em] px-6 py-3 hover:border-[#C8A97E] hover:text-[#C8A97E] transition-all font-mono no-underline"
+                                        className="flex items-center gap-2 border border-[var(--border)] text-[var(--muted-foreground)] text-[12px] tracking-[0.15em] px-6 py-3 hover:border-[#3b82f6] hover:text-[#3b82f6] transition-all font-sans no-underline"
                                     >
                                         <ArrowLeft className="w-4 h-4" />
                                         Retour
@@ -484,9 +484,9 @@ export default function Viewer() {
                                     onClick={() => setSidebarTab("details")}
                                     className="flex-1 py-3 text-[10px] tracking-[0.15em] uppercase transition-all"
                                     style={{
-                                        color: sidebarTab === "details" ? "#C8A97E" : "var(--muted-foreground)",
-                                        borderBottom: sidebarTab === "details" ? "2px solid #C8A97E" : "2px solid transparent",
-                                        background: sidebarTab === "details" ? "rgba(200,169,126,.05)" : "transparent",
+                                        color: sidebarTab === "details" ? "#3b82f6" : "var(--muted-foreground)",
+                                        borderBottom: sidebarTab === "details" ? "2px solid #3b82f6" : "2px solid transparent",
+                                        background: sidebarTab === "details" ? "rgba(59,130,246,.05)" : "transparent",
                                     }}
                                 >
                                     Détails
@@ -495,9 +495,9 @@ export default function Viewer() {
                                     onClick={() => setSidebarTab("journal")}
                                     className="flex-1 py-3 text-[10px] tracking-[0.15em] uppercase transition-all"
                                     style={{
-                                        color: sidebarTab === "journal" ? "#C8A97E" : "var(--muted-foreground)",
-                                        borderBottom: sidebarTab === "journal" ? "2px solid #C8A97E" : "2px solid transparent",
-                                        background: sidebarTab === "journal" ? "rgba(200,169,126,.05)" : "transparent",
+                                        color: sidebarTab === "journal" ? "#3b82f6" : "var(--muted-foreground)",
+                                        borderBottom: sidebarTab === "journal" ? "2px solid #3b82f6" : "2px solid transparent",
+                                        background: sidebarTab === "journal" ? "rgba(59,130,246,.05)" : "transparent",
                                     }}
                                 >
                                     Journal ({accessLogs?.length ?? 0})
@@ -507,12 +507,12 @@ export default function Viewer() {
                             {sidebarTab === "details" && (
                                 <>
                             <div className="p-5 border-b border-[var(--border)]">
-                                <div className="flex items-center gap-2 text-[#C8A97E] text-[10px] tracking-[0.2em] uppercase mb-3">
-                                    <span className="w-1 h-1 rounded-full bg-[#C8A97E]" />
+                                <div className="flex items-center gap-2 text-[#3b82f6] text-[10px] tracking-[0.2em] uppercase mb-3">
+                                    <span className="w-1 h-1 rounded-full bg-[#3b82f6]" />
                                     Informations
                                 </div>
                                 <h3 className="text-[14px] text-[var(--foreground)] tracking-wide leading-snug mb-2 flex items-center gap-2">
-                                    {doc.is_protected && <Lock className="w-3.5 h-3.5 text-[#C8A97E]" />}
+                                    {doc.is_protected && <Lock className="w-3.5 h-3.5 text-[#3b82f6]" />}
                                     {doc.title}
                                 </h3>
                                 {doc.description && (
@@ -524,9 +524,9 @@ export default function Viewer() {
                                 {doc.sensitivity_level && doc.sensitivity_level !== "public" && (
                                     <div className="mt-3 inline-flex items-center gap-1.5 text-[10px] border px-2 py-1 tracking-wider"
                                         style={{
-                                            borderColor: doc.sensitivity_level === "secret" ? "rgba(224,80,80,.4)" : doc.sensitivity_level === "confidentiel" ? "rgba(200,126,155,.4)" : "rgba(200,169,126,.4)",
-                                            color: doc.sensitivity_level === "secret" ? "#e05050" : doc.sensitivity_level === "confidentiel" ? "#C87E9B" : "#C8A97E",
-                                            background: doc.sensitivity_level === "secret" ? "rgba(224,80,80,.06)" : doc.sensitivity_level === "confidentiel" ? "rgba(200,126,155,.06)" : "rgba(200,169,126,.06)",
+                                            borderColor: doc.sensitivity_level === "secret" ? "rgba(239,68,68,.4)" : doc.sensitivity_level === "confidentiel" ? "rgba(99,102,241,.4)" : "rgba(59,130,246,.4)",
+                                            color: doc.sensitivity_level === "secret" ? "#ef4444" : doc.sensitivity_level === "confidentiel" ? "#6366f1" : "#3b82f6",
+                                            background: doc.sensitivity_level === "secret" ? "rgba(239,68,68,.06)" : doc.sensitivity_level === "confidentiel" ? "rgba(99,102,241,.06)" : "rgba(59,130,246,.06)",
                                         }}
                                     >
                                         <Shield className="w-3 h-3" />
@@ -590,7 +590,7 @@ export default function Viewer() {
                                     </div>
                                     <div className="grid grid-cols-2 gap-3">
                                         <div className="bg-[var(--card)] border border-[var(--border)] p-3 text-center">
-                                            <div className="text-[18px] text-[#C8A97E] font-['Playfair_Display'] font-bold">
+                                            <div className="text-[18px] text-[#3b82f6] font-['Inter'] font-bold">
                                                 {doc.view_count}
                                             </div>
                                             <div className="text-[9px] text-[var(--muted-foreground)] tracking-widest uppercase mt-1">
@@ -598,7 +598,7 @@ export default function Viewer() {
                                             </div>
                                         </div>
                                         <div className="bg-[var(--card)] border border-[var(--border)] p-3 text-center">
-                                            <div className="text-[18px] text-[#C8A97E] font-['Playfair_Display'] font-bold">
+                                            <div className="text-[18px] text-[#3b82f6] font-['Inter'] font-bold">
                                                 {doc.download_count}
                                             </div>
                                             <div className="text-[9px] text-[var(--muted-foreground)] tracking-widest uppercase mt-1">
@@ -614,10 +614,10 @@ export default function Viewer() {
                                         <div className="text-[9px] tracking-[0.18em] uppercase text-[var(--muted-foreground)] mb-3">
                                             Sécurité
                                         </div>
-                                        <div className="flex items-center gap-2 bg-[rgba(74,222,128,.05)] border border-[rgba(74,222,128,.2)] p-3 mb-2">
-                                            <Shield className="w-4 h-4 text-[#4ade80]" />
+                                        <div className="flex items-center gap-2 bg-[rgba(16,185,129,.05)] border border-[rgba(16,185,129,.2)] p-3 mb-2">
+                                            <Shield className="w-4 h-4 text-[#10b981]" />
                                             <div>
-                                                <div className="text-[11px] text-[#4ade80]">
+                                                <div className="text-[11px] text-[#10b981]">
                                                     Chiffré AES-256-CBC
                                                 </div>
                                                 <div className="text-[9px] text-[var(--muted-foreground)]">
@@ -627,10 +627,10 @@ export default function Viewer() {
                                             </div>
                                         </div>
                                         {doc.is_protected && (
-                                            <div className="flex items-center gap-2 bg-[rgba(200,169,126,.05)] border border-[rgba(200,169,126,.2)] p-3">
-                                                <Lock className="w-4 h-4 text-[#C8A97E]" />
+                                            <div className="flex items-center gap-2 bg-[rgba(59,130,246,.05)] border border-[rgba(59,130,246,.2)] p-3">
+                                                <Lock className="w-4 h-4 text-[#3b82f6]" />
                                                 <div>
-                                                    <div className="text-[11px] text-[#C8A97E]">
+                                                    <div className="text-[11px] text-[#3b82f6]">
                                                         Protégé par mot de passe
                                                     </div>
                                                     <div className="text-[9px] text-[var(--muted-foreground)]">
@@ -656,7 +656,7 @@ export default function Viewer() {
                                                 .map((kw) => (
                                                     <span
                                                         key={kw}
-                                                        className="text-[10px] border border-[var(--border)] px-2 py-0.5 text-[var(--muted-foreground)] hover:border-[#C8A97E] hover:text-[#C8A97E] transition-colors"
+                                                        className="text-[10px] border border-[var(--border)] px-2 py-0.5 text-[var(--muted-foreground)] hover:border-[#3b82f6] hover:text-[#3b82f6] transition-colors"
                                                     >
                                                         #{kw}
                                                     </span>
@@ -672,7 +672,7 @@ export default function Viewer() {
                             {sidebarTab === "journal" && (
                                 <div className="flex-1 overflow-y-auto">
                                     <div className="p-5">
-                                        <div className="flex items-center gap-2 text-[#C8A97E] text-[10px] tracking-[0.2em] uppercase mb-4">
+                                        <div className="flex items-center gap-2 text-[#3b82f6] text-[10px] tracking-[0.2em] uppercase mb-4">
                                             <Activity className="w-3.5 h-3.5" />
                                             Journal d'accès
                                         </div>
@@ -685,11 +685,11 @@ export default function Viewer() {
                                             <div className="space-y-0">
                                                 {accessLogs.map((log, i) => {
                                                     const actionConfig: Record<string, { icon: string; color: string; label: string }> = {
-                                                        ajout: { icon: "⊕", color: "#4ade80", label: "Ajout" },
-                                                        consultation: { icon: "👁", color: "#C8A97E", label: "Consultation" },
-                                                        telechargement: { icon: "↓", color: "#7E9BC8", label: "Téléchargement" },
-                                                        modification: { icon: "✎", color: "#C87E9B", label: "Modification" },
-                                                        suppression: { icon: "✕", color: "#e05050", label: "Suppression" },
+                                                        ajout: { icon: "⊕", color: "#10b981", label: "Ajout" },
+                                                        consultation: { icon: "👁", color: "#3b82f6", label: "Consultation" },
+                                                        telechargement: { icon: "↓", color: "#6366f1", label: "Téléchargement" },
+                                                        modification: { icon: "✎", color: "#f59e0b", label: "Modification" },
+                                                        suppression: { icon: "✕", color: "#ef4444", label: "Suppression" },
                                                     };
                                                     const ac = actionConfig[log.action] ?? { icon: "●", color: "#888", label: log.action };
 
@@ -747,14 +747,14 @@ export default function Viewer() {
                             <div className="p-5 border-t border-[var(--border)] flex flex-col gap-2">
                                 <button
                                     onClick={handleDownload}
-                                    className="w-full flex items-center justify-center gap-2 bg-[#C8A97E] text-[var(--foreground)] text-[11px] tracking-[0.15em] px-4 py-2.5 hover:opacity-90 transition-opacity font-mono"
+                                    className="w-full flex items-center justify-center gap-2 bg-[#3b82f6] text-white text-[11px] tracking-[0.15em] px-4 py-2.5 hover:opacity-90 transition-opacity font-sans font-bold"
                                 >
                                     <Download className="w-3.5 h-3.5" />
                                     Télécharger
                                 </button>
                                 <Link
                                     href="/documents"
-                                    className="w-full flex items-center justify-center gap-2 border border-[var(--border)] text-[var(--muted-foreground)] text-[11px] tracking-[0.15em] px-4 py-2.5 hover:border-[#C8A97E] hover:text-[#C8A97E] transition-all font-mono no-underline"
+                                    className="w-full flex items-center justify-center gap-2 border border-[var(--border)] text-[var(--muted-foreground)] text-[11px] tracking-[0.15em] px-4 py-2.5 hover:border-[#3b82f6] hover:text-[#3b82f6] transition-all font-sans no-underline"
                                 >
                                     <ArrowLeft className="w-3.5 h-3.5" />
                                     Retour aux archives
@@ -807,7 +807,7 @@ function MetaItem({
                 </div>
                 <div
                     className="text-[12px] tracking-wide truncate"
-                    style={{ color: danger ? "#C87E9B" : "#ccc" }}
+                    style={{ color: danger ? "var(--danger)" : "var(--foreground)" }}
                 >
                     {value}
                 </div>

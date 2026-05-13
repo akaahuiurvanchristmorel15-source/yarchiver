@@ -67,19 +67,19 @@ function uid() {
 
 const Field = ({ label, required, children }: { label: string; required?: boolean; children: React.ReactNode }) => (
     <div>
-        <div className="text-[13px] font-bold tracking-[0.18em] uppercase text-[var(--muted-foreground)] mb-1.5 flex items-center gap-1">
+        <div className="text-[10px] sm:text-[11px] font-bold tracking-[0.2em] uppercase text-[var(--muted-foreground)] mb-1.5 flex items-center gap-1">
             {label}
-            {required && <span className="text-[#ee0055] text-[14px]">*</span>}
+            {required && <span className="text-[#ef4444] text-[12px]">*</span>}
         </div>
         {children}
     </div>
 );
 
 const inputCls =
-    "w-full bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] text-[12px] font-mono px-3 py-2.5 outline-none focus:border-[#C8A97E] placeholder:text-[var(--muted-foreground)] placeholder:font-sans placeholder:italic transition-colors";
+    "w-full bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] text-[12px] font-sans px-3 py-2 outline-none focus:border-[#3b82f6] placeholder:text-[var(--muted-foreground)] placeholder:font-sans placeholder:italic transition-colors";
 
 const selectCls =
-    "w-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] text-[12px] font-mono px-3 py-2.5 outline-none focus:border-[#C8A97E] transition-colors";
+    "w-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] text-[12px] font-sans px-3 py-2 outline-none focus:border-[#3b82f6] transition-colors";
 
 // ─── Main component ─────────────────────────────────────────────────────────────
 
@@ -244,13 +244,13 @@ export default function UploadModal({ categories, onClose }: UploadModalProps) {
     return (
         <div className={onClose ? "w-full" : "flex justify-center w-full min-h-screen bg-[var(--background)] py-10"}>
             <div
-                className="bg-[var(--card)] border border-[var(--border)] flex flex-col w-full max-w-2xl mx-auto shadow-lg"
+                className="bg-[var(--card)] border border-[var(--border)] flex flex-col w-full max-w-4xl mx-auto shadow-lg"
                 style={{ minWidth: 0, minHeight: onClose ? "auto" : "80vh" }}
             >
                 {/* ── Header ── */}
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between px-4 sm:px-6 py-4 border-b border-[var(--border)] shrink-0 gap-4 sm:gap-0">
                     <div className="flex items-center gap-3">
-                        <span className="text-[#C8A97E] text-base"><FolderLock className="w-5 h-5" /></span>
+                        <span className="text-[#3b82f6] text-base"><FolderLock className="w-5 h-5" /></span>
                         <div>
                             <div className="text-[15px] font-bold text-[var(--foreground)] tracking-wide">Déposer un document</div>
                             <div className="text-[12px] text-[var(--muted-foreground)] tracking-widest mt-0.5">
@@ -266,20 +266,20 @@ export default function UploadModal({ categories, onClose }: UploadModalProps) {
                             {["select", "meta", "done"].map((s, i) => (
                                 <div key={s} className="flex items-center gap-1.5">
                                     <div
-                                        className="w-5 h-5 flex items-center justify-center text-[12px] font-mono border transition-all"
+                                        className="w-5 h-5 flex items-center justify-center text-[12px] font-sans font-bold border transition-all"
                                         style={{
-                                            borderColor: step === s || (step === "done" && i < 3) ? "#C8A97E" : "var(--border)",
-                                            background: step === s ? "rgba(200,169,126,.15)" : "transparent",
-                                            color: step === s || (step === "done") ? "#C8A97E" : "var(--muted-foreground)",
+                                            borderColor: step === s || (step === "done" && i < 3) ? "#3b82f6" : "var(--border)",
+                                            background: step === s ? "rgba(59,130,246,.15)" : "transparent",
+                                            color: step === s || (step === "done") ? "#3b82f6" : "var(--muted-foreground)",
                                         }}
                                     >
                                         {i + 1}
                                     </div>
-                                    {i < 2 && <div className="w-6 h-px" style={{ background: i < (step === "done" ? 3 : step === "meta" ? 1 : 0) ? "#C8A97E" : "var(--border)" }} />}
+                                    {i < 2 && <div className="w-6 h-px" style={{ background: i < (step === "done" ? 3 : step === "meta" ? 1 : 0) ? "#3b82f6" : "var(--border)" }} />}
                                 </div>
                             ))}
                         </div>
-                        <button onClick={closeModal} className="text-[var(--muted-foreground)] hover:text-[#C8A97E] transition-colors text-lg leading-none">✕</button>
+                        <button onClick={closeModal} className="text-[var(--muted-foreground)] hover:text-[#3b82f6] transition-colors text-lg leading-none">✕</button>
                     </div>
                 </div>
 
@@ -293,8 +293,8 @@ export default function UploadModal({ categories, onClose }: UploadModalProps) {
                             <div
                                 className="border border-dashed transition-all duration-300 cursor-pointer relative group"
                                 style={{
-                                    borderColor: dragging ? "#C8A97E" : "var(--border)",
-                                    background: dragging ? "rgba(200,169,126,.04)" : "transparent",
+                                    borderColor: dragging ? "#3b82f6" : "var(--border)",
+                                    background: dragging ? "rgba(59,130,246,.04)" : "transparent",
                                     padding: files.length ? "24px" : "48px",
                                 }}
                                 onDrop={onDrop}
@@ -314,15 +314,15 @@ export default function UploadModal({ categories, onClose }: UploadModalProps) {
                                     <div className="text-center">
                                         <div
                                             className="mb-4 flex items-center justify-center transition-colors duration-300"
-                                            style={{ color: dragging ? "#C8A97E" : "var(--muted-foreground)" }}
+                                            style={{ color: dragging ? "#3b82f6" : "var(--muted-foreground)" }}
                                         >
                                             <File className="h-15 w-15" />
                                         </div>
-                                        <div className="text-[15px] font-bold text-[var(--muted-foreground)] tracking-wide mb-2 group-hover:text-[#C8A97E] transition-colors">
+                                        <div className="text-[15px] font-bold text-[var(--muted-foreground)] tracking-wide mb-2 group-hover:text-[#3b82f6] transition-colors">
                                             Glissez vos fichiers ici
                                         </div>
                                         <div className="text-[12px] text-[var(--muted-foreground)] tracking-widest mb-4">ou cliquez pour parcourir</div>
-                                        <div className="inline-flex items-center gap-3">
+                                        <div className="inline-flex items-center gap-3 flex-wrap justify-center">
                                             {["PDF", "DOCX", "XLSX", "PNG", "JPG"].map(ext => (
                                                 <span key={ext} className="text-[13px] border border-[var(--border)] px-2 py-0.5 text-[var(--muted-foreground)] tracking-widest">{ext}</span>
                                             ))}
@@ -331,7 +331,7 @@ export default function UploadModal({ categories, onClose }: UploadModalProps) {
                                     </div>
                                 ) : (
                                     <div className="flex items-center gap-3 text-[var(--muted-foreground)]">
-                                        <span className="text-[#C8A97E]">+</span>
+                                        <span className="text-[#3b82f6] font-bold">+</span>
                                         <span className="text-[13px] font-bold tracking-wide">Ajouter d'autres fichiers…</span>
                                     </div>
                                 )}
@@ -355,7 +355,7 @@ export default function UploadModal({ categories, onClose }: UploadModalProps) {
                                     </div>
                                     {files.map(f => (
                                         <div key={f.id}
-                                            className="bg-[var(--background)] border border-[var(--border)] px-4 py-3 flex items-center gap-3 group hover:border-[#C8A97E] hover:border-[1px] transition-colors">
+                                            className="bg-[var(--background)] border border-[var(--border)] px-4 py-3 flex items-center gap-3 group hover:border-[#3b82f6] hover:border-[1px] transition-colors">
                                             <div className="text-xl flex-shrink-0">
                                                 {FILE_ICONS[f.file.type] || "📄"}
                                             </div>
@@ -379,10 +379,10 @@ export default function UploadModal({ categories, onClose }: UploadModalProps) {
                             {/* File errors */}
                             {Object.keys(fileErrors).length > 0 && (
                                 <div className="bg-[rgba(238,0,85,0.05)] border border-[var(--error)] px-4 py-3 rounded">
-                                    <div className="text-[12px] text-[var(--error)] tracking-wide font-mono mb-2">Erreurs de fichiers:</div>
+                                    <div className="text-[12px] text-[var(--error)] tracking-wide font-sans mb-2">Erreurs de fichiers:</div>
                                     {Object.entries(fileErrors).map(([filename, error]) => (
                                         <div key={filename} className="text-[12px] text-[var(--error)] mb-1">
-                                            • <span className="font-mono text-[var(--foreground)]">{filename}</span>: {error}
+                                            • <span className="font-sans text-[var(--foreground)]">{filename}</span>: {error}
                                         </div>
                                     ))}
                                 </div>
@@ -395,8 +395,8 @@ export default function UploadModal({ categories, onClose }: UploadModalProps) {
                         <div className="flex flex-col gap-5">
                             {/* Section: Identification */}
                             <div>
-                                <div className="flex items-center gap-2 text-[#C8A97E] text-[13px] font-bold tracking-[0.22em] uppercase mb-4">
-                                    <span className="w-1 h-1 rounded-full bg-[#C8A97E]" />
+                                <div className="flex items-center gap-2 text-[#3b82f6] text-[13px] font-bold tracking-[0.22em] uppercase mb-4">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-[#3b82f6]" />
                                     Identification du document
                                 </div>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -434,8 +434,8 @@ export default function UploadModal({ categories, onClose }: UploadModalProps) {
 
                             {/* Section: Classement */}
                             <div>
-                                <div className="flex items-center gap-2 text-[#C8A97E] text-[14px] font-bold tracking-[0.22em] uppercase mb-4">
-                                    <span className="w-1 h-1 rounded-full bg-[#C8A97E]" />
+                                <div className="flex items-center gap-2 text-[#3b82f6] text-[14px] font-bold tracking-[0.22em] uppercase mb-4">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-[#3b82f6]" />
                                     Classement & accès
                                 </div>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -467,10 +467,10 @@ export default function UploadModal({ categories, onClose }: UploadModalProps) {
                                     <Field label="Niveau d'accès" required>
                                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                                             {[
-                                                { val: "public", label: "Public", color: "#4ade80" },
-                                                { val: "interne", label: "Interne", color: "#C8A97E" },
-                                                { val: "confidentiel", label: "Confident", color: "#C87E9B" },
-                                                { val: "secret", label: "Secret", color: "#e05050" },
+                                                { val: "public", label: "Public", color: "#10b981" },
+                                                { val: "interne", label: "Interne", color: "#3b82f6" },
+                                                { val: "confidentiel", label: "Confident", color: "#6366f1" },
+                                                { val: "secret", label: "Secret", color: "#ef4444" },
                                             ].map(opt => (
                                                 <button
                                                     key={opt.val}
@@ -512,7 +512,7 @@ export default function UploadModal({ categories, onClose }: UploadModalProps) {
                                                 />
                                                 {meta.documentPassword && (
                                                     <div className="flex items-center gap-2 mt-2">
-                                                        <span className="text-[12px] text-[#C8A97E] tracking-wide">🔒 Ce document nécessitera un mot de passe pour être consulté ou téléchargé</span>
+                                                        <span className="text-[12px] text-[#3b82f6] tracking-wide font-bold">🔒 Ce document nécessitera un mot de passe pour être consulté ou téléchargé</span>
                                                     </div>
                                                 )}
                                             </div>
@@ -526,8 +526,8 @@ export default function UploadModal({ categories, onClose }: UploadModalProps) {
 
                             {/* Section: Compléments */}
                             <div>
-                                <div className="flex items-center gap-2 text-[#C8A97E] text-[12px] font-bold tracking-[0.22em] uppercase mb-4">
-                                    <span className="w-1 h-1 rounded-full bg-[#C8A97E]" />
+                                <div className="flex items-center gap-2 text-[#3b82f6] text-[12px] font-bold tracking-[0.22em] uppercase mb-4">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-[#3b82f6]" />
                                     Informations complémentaires
                                 </div>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -586,8 +586,8 @@ export default function UploadModal({ categories, onClose }: UploadModalProps) {
                     {/* ════ STEP 3: Upload in progress ════ */}
                     {step === "done" && (
                         <div className="flex flex-col gap-3">
-                            <div className="flex items-center gap-2 text-[#C8A97E] text-[12px] font-bold tracking-[0.22em] uppercase mb-2">
-                                <span className="w-1 h-1 rounded-full bg-[#C8A97E]" />
+                            <div className="flex items-center gap-2 text-[#3b82f6] text-[12px] font-bold tracking-[0.22em] uppercase mb-2">
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#3b82f6]" />
                                 {allDone ? "Dépôt terminé" : "Transfert en cours…"}
                             </div>
                             {files.map(f => (
@@ -598,8 +598,8 @@ export default function UploadModal({ categories, onClose }: UploadModalProps) {
                                             <div className="text-[13px] text-[var(--foreground)] truncate">{f.file.name}</div>
                                             <div className="text-[12px] text-[var(--muted-foreground)] mt-0.5">{fmtSize(f.file.size)}</div>
                                         </div>
-                                        <span className="text-[12px] font-mono flex-shrink-0"
-                                            style={{ color: f.status === "done" ? "var(--success)" : f.status === "error" ? "var(--error)" : "#C8A97E" }}>
+                                        <span className="text-[12px] font-sans font-bold flex-shrink-0"
+                                            style={{ color: f.status === "done" ? "var(--success)" : f.status === "error" ? "var(--error)" : "#3b82f6" }}>
                                             {f.status === "done" ? "✓ Fait" : f.status === "error" ? "✕ Erreur" : `${Math.round(f.progress)}%`}
                                         </span>
                                     </div>
@@ -609,7 +609,7 @@ export default function UploadModal({ categories, onClose }: UploadModalProps) {
                                             className="h-full transition-all duration-300"
                                             style={{
                                                 width: `${f.progress}%`,
-                                                background: f.status === "done" ? "var(--success)" : f.status === "error" ? "var(--error)" : "#C8A97E",
+                                                background: f.status === "done" ? "var(--success)" : f.status === "error" ? "var(--error)" : "#3b82f6",
                                             }}
                                         />
                                     </div>
@@ -633,7 +633,7 @@ export default function UploadModal({ categories, onClose }: UploadModalProps) {
 
                 {/* ── Footer ── */}
                 <div className="flex flex-col-reverse sm:flex-row items-center justify-between px-4 sm:px-6 py-4 border-t border-[var(--border)] shrink-0 bg-[var(--background)] gap-4 sm:gap-0">
-                    <div className="text-[12px] text-[var(--muted-foreground)] tracking-wide font-mono w-full sm:w-auto text-center sm:text-left">
+                    <div className="text-[12px] text-[var(--muted-foreground)] tracking-wide font-sans w-full sm:w-auto text-center sm:text-left">
                         {step === "select" && files.length > 0 && `${files.length} fichier${files.length > 1 ? "s" : ""} · ${fmtSize(totalSize)}`}
                         {step === "meta" && meta.title && <span className="text-[var(--text)]">"{meta.title}"</span>}
                         {step === "done" && !allDone && "Veuillez patienter…"}
@@ -646,28 +646,27 @@ export default function UploadModal({ categories, onClose }: UploadModalProps) {
                         {step === "select" && (
                             <>
                                 <button onClick={closeModal}
-                                    className="text-[11px] px-5 py-2 border border-[var(--border)] text-[var(--muted-foreground)] tracking-widest font-mono hover:border-[var(--foreground)] transition-colors">
+                                    className="text-[11px] px-5 py-2 border border-[var(--border)] text-[var(--muted-foreground)] tracking-widest font-sans font-bold hover:border-[var(--foreground)] transition-colors">
                                     Annuler
                                 </button>
                                 <button
                                     onClick={() => setStep("meta")}
                                     disabled={files.length === 0}
-                                    className="text-[11px] px-5 py-2 tracking-widest font-mono transition-all"
+                                    className="text-[11px] px-5 py-2 tracking-widest font-sans font-bold transition-all"
                                     style={{
-                                        background: files.length > 0 ? "#C8A97E" : "var(--border)",
-                                        color: files.length > 0 ? "var(--background)" : "var(--muted-foreground)",
-                                        cursor: files.length > 0 ? "pointer" : "not-allowed",
+                                        background: files.length > 0 ? "#3b82f6" : "var(--border)",
+                                        color: files.length > 0 ? "white" : "var(--muted-foreground)",
                                     }}
                                 >
-                                    Suivant →
+                                    Suivant
                                 </button>
                             </>
                         )}
                         {step === "meta" && (
                             <>
                                 <button onClick={() => setStep("select")}
-                                    className="text-[11px] px-5 py-2 border border-[var(--border)] text-[var(--muted-foreground)] tracking-widest font-mono hover:border-[var(--foreground)] transition-colors">
-                                    ← Retour
+                                    className="text-[11px] px-5 py-2 border border-[var(--border)] text-[var(--muted-foreground)] tracking-widest font-sans font-bold hover:border-[var(--foreground)] transition-colors">
+                                    Retour
                                 </button>
                                 <button
                                     onClick={() => {
@@ -679,10 +678,10 @@ export default function UploadModal({ categories, onClose }: UploadModalProps) {
                                         simulateUpload();
                                     }}
                                     disabled={!meta.title || !meta.category || !meta.department}
-                                    className="text-[11px] px-5 py-2 tracking-widest font-mono transition-all flex items-center gap-2"
+                                    className="text-[11px] px-5 py-2 tracking-widest font-sans font-bold transition-all flex items-center gap-2"
                                     style={{
-                                        background: (meta.title && meta.category && meta.department) ? "#C8A97E" : "var(--border)",
-                                        color: (meta.title && meta.category && meta.department) ? "var(--background)" : "var(--muted-foreground)",
+                                        background: (meta.title && meta.category && meta.department) ? "#3b82f6" : "var(--border)",
+                                        color: (meta.title && meta.category && meta.department) ? "white" : "var(--muted-foreground)",
                                         cursor: (meta.title && meta.category && meta.department) ? "pointer" : "not-allowed",
                                     }}
                                 >
@@ -693,8 +692,8 @@ export default function UploadModal({ categories, onClose }: UploadModalProps) {
                         {step === "done" && (
                             <button
                                 onClick={handleFinish}
-                                className="text-[11px] px-5 py-2 tracking-widest font-mono transition-all"
-                                style={{ background: "#C8A97E", color: "var(--background)" }}
+                                className="text-[11px] px-5 py-2 tracking-widest font-sans font-bold transition-all"
+                                style={{ background: "#3b82f6", color: "white" }}
                             >
                                 {allDone ? "Terminer" : "Fermer"}
                             </button>
@@ -704,7 +703,7 @@ export default function UploadModal({ categories, onClose }: UploadModalProps) {
             </div>
 
             <style>{`
-                @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&display=swap');
+                @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
             `}</style>
         </div>
     );

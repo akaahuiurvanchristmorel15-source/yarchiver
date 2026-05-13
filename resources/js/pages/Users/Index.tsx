@@ -50,18 +50,18 @@ interface PageProps {
 }
 
 const roleConfig: Record<Role, { label: string; color: string; bg: string; border: string; description: string }> = {
-    super_admin: { label: "Direction", color: "#C8A97E", bg: "rgba(200,169,126,.1)", border: "rgba(200,169,126,.4)", description: "Accès complet aux archives stratégiques, avec consultation globale, recherche avancée et export de documents" },
-    admin: { label: "Admin", color: "#7E9BC8", bg: "rgba(126,155,200,.1)", border: "rgba(126,155,200,.4)", description: "Gestion complète sauf paramètres système" },
-    gestionnaire: { label: "Gestionnaire", color: "#9BC87E", bg: "rgba(155,200,126,.1)", border: "rgba(155,200,126,.4)", description: "Création et modification de documents" },
-    lecteur: { label: "Lecteur", color: "#888", bg: "rgba(136,136,136,.08)", border: "rgba(136,136,136,.3)", description: "Consultation uniquement" },
-    auditeur: { label: "Auditeur", color: "#C87E9B", bg: "rgba(200,126,155,.1)", border: "rgba(200,126,155,.4)", description: "Lecture + accès aux journaux d'audit" },
+    super_admin: { label: "Direction", color: "var(--primary)", bg: "rgba(59,130,246,.1)", border: "rgba(59,130,246,.4)", description: "Accès complet aux archives stratégiques, avec consultation globale, recherche avancée et export de documents" },
+    admin: { label: "Admin", color: "var(--accent)", bg: "rgba(139,92,246,.1)", border: "rgba(139,92,246,.4)", description: "Gestion complète sauf paramètres système" },
+    gestionnaire: { label: "Gestionnaire", color: "var(--success)", bg: "rgba(34,197,94,.1)", border: "rgba(34,197,94,.4)", description: "Création et modification de documents" },
+    lecteur: { label: "Lecteur", color: "var(--textGray)", bg: "rgba(107,114,128,.08)", border: "rgba(107,114,128,.3)", description: "Consultation uniquement" },
+    auditeur: { label: "Auditeur", color: "var(--secondary)", bg: "rgba(96,165,250,.1)", border: "rgba(96,165,250,.4)", description: "Lecture + accès aux journaux d'audit" },
 };
 
 const statusConfig: Record<Status, { label: string; color: string; bg: string; border: string; dot: string }> = {
-    actif: { label: "Actif", color: "#4ade80", bg: "rgba(74,222,128,.07)", border: "rgba(74,222,128,.3)", dot: "●" },
-    inactif: { label: "Inactif", color: "var(--muted-foreground)", bg: "rgba(80,80,80,.07)", border: "rgba(80,80,80,.3)", dot: "○" },
-    suspendu: { label: "Suspendu", color: "#e05050", bg: "rgba(224,80,80,.07)", border: "rgba(224,80,80,.3)", dot: "✕" },
-    en_attente: { label: "En attente", color: "#C8A97E", bg: "rgba(200,169,126,.07)", border: "rgba(200,169,126,.3)", dot: "◌" },
+    actif: { label: "Actif", color: "var(--success)", bg: "rgba(34,197,94,.07)", border: "rgba(34,197,94,.3)", dot: "●" },
+    inactif: { label: "Inactif", color: "var(--muted-foreground)", bg: "rgba(107,114,128,.07)", border: "rgba(107,114,128,.3)", dot: "○" },
+    suspendu: { label: "Suspendu", color: "var(--danger)", bg: "rgba(220,38,38,.07)", border: "rgba(220,38,38,.3)", dot: "✕" },
+    en_attente: { label: "En attente", color: "var(--primary)", bg: "rgba(59,130,246,.07)", border: "rgba(59,130,246,.3)", dot: "◌" },
 };
 
 const permIcons: Record<string, string> = {
@@ -72,7 +72,7 @@ const permIcons: Record<string, string> = {
 
 function UserAvatar({ user, size = 32 }: { user: User; size?: number }) {
     const colors: Record<Role, string> = {
-        super_admin: "#C8A97E", admin: "#7E9BC8", gestionnaire: "#9BC87E", lecteur: "#888", auditeur: "#C87E9B",
+        super_admin: "var(--primary)", admin: "var(--accent)", gestionnaire: "var(--success)", lecteur: "var(--textGray)", auditeur: "var(--secondary)",
     };
     const initials = `${user.firstName[0]}${user.lastName[0]}`;
     return (
@@ -93,15 +93,15 @@ const getStatConfig = (label: string, defaultIcon: string) => {
     if (t.includes('index') || t.includes('recherche')) return { icon: '🔍', color: '#f472b6' };
     if (t.includes('actif') || t.includes('en ligne')) return { icon: '🟢', color: '#4ade80' };
     if (t.includes('suspendu') || t.includes('inactif') || t.includes('bloqué')) return { icon: '🔴', color: '#f87171' };
-    return { icon: defaultIcon || '📊', color: '#C8A97E' };
+    return { icon: defaultIcon || '📊', color: '#3b82f6' };
 };
 
 function StatCard({ val, label, delta, icon, up }: { val: string; label: string; delta: string; icon: string; up: boolean }) {
     const config = getStatConfig(label, icon);
     return (
-        <div 
+        <div
             className="rounded-md shadow-md border border-[var(--border)] hover:border-[var(--card-hover)] p-3 sm:p-5 transition-all duration-300 group relative overflow-hidden"
-            style={{ 
+            style={{
                 '--card-hover': config.color,
                 background: `linear-gradient(to bottom right, var(--card), ${config.color}15)`
             } as React.CSSProperties}
@@ -114,8 +114,8 @@ function StatCard({ val, label, delta, icon, up }: { val: string; label: string;
                     {delta}
                 </span>
             </div>
-            <div className="font-['Playfair_Display'] text-[30px] sm:text-[35px] text-[var(--foreground)] leading-none mb-1 relative z-10">{val}</div>
-            <div className="text-[13px] sm:text-[13px] tracking-[0.18em] uppercase relative z-10" style={{ color: config.color }}>{label}</div>
+            <div className="font-['Inter'] font-bold text-[30px] sm:text-[35px] text-[var(--foreground)] leading-none mb-1 relative z-10">{val}</div>
+            <div className="text-[13px] sm:text-[13px] tracking-[0.18em] uppercase relative z-10 font-medium" style={{ color: config.color }}>{label}</div>
         </div>
     );
 }
@@ -125,13 +125,13 @@ function Modal({ title, onClose, children, footer, wide }: {
     title: string; onClose: () => void; children: React.ReactNode; footer?: React.ReactNode; wide?: boolean;
 }) {
     return (
-        <div className="fixed inset-0 bg-[rgba(0,0,0,.85)] z-50 flex items-center justify-center px-4"
+        <div className="fixed inset-0 bg-[rgba(0,0,0,.85)] z-[9999] flex items-center justify-center px-4"
             onClick={e => e.target === e.currentTarget && onClose()}>
             <div className="bg-[var(--card)] border border-[var(--border)] flex flex-col w-full"
-                style={{ maxWidth: wide ? "90vw" : "85vw", width: "auto", maxHeight: "90vh" }}>
+                style={{ maxWidth: wide ? "1100px" : "650px", width: "100%", maxHeight: "95vh" }}>
                 <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-[var(--border)] gap-3">
-                    <span className="text-[12px] sm:text-[13px] text-[var(--foreground)] tracking-wide truncate">{title}</span>
-                    <button onClick={onClose} className="text-[var(--muted-foreground)] hover:text-[#C8A97E] transition-colors text-lg leading-none flex-shrink-0">✕</button>
+                    <span className="text-[13px] sm:text-[14px] text-[var(--foreground)] tracking-wide truncate font-bold uppercase">{title}</span>
+                    <button onClick={onClose} className="text-[var(--muted-foreground)] hover:text-[#3b82f6] transition-colors text-lg leading-none flex-shrink-0">✕</button>
                 </div>
                 <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 sm:py-5">{children}</div>
                 {footer && <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 px-4 sm:px-6 py-4 border-t border-[var(--border)]">{footer}</div>}
@@ -142,10 +142,10 @@ function Modal({ title, onClose, children, footer, wide }: {
 
 function Btn({ children, onClick, primary, danger, ghost }: { children: React.ReactNode; onClick?: () => void; primary?: boolean; danger?: boolean; ghost?: boolean }) {
 
-    const base = "text-[10px] sm:text-[11px] px-3 sm:px-5 py-2 tracking-widest font-mono transition-all cursor-pointer border whitespace-nowrap";
+    const base = "text-[10px] sm:text-[11px] px-3 sm:px-5 py-2 tracking-widest font-sans font-bold transition-all cursor-pointer border whitespace-nowrap uppercase";
 
     if (primary) {
-        return <button onClick={onClick} className={base} style={{ background: "#C8A97E", color: "var(--foreground)", borderColor: "#C8A97E" }}>{children}</button>;
+        return <button onClick={onClick} className={base} style={{ background: "#3b82f6", color: "white", borderColor: "#3b82f6" }}>{children}</button>;
     }
 
     if (ghost) {
@@ -153,7 +153,7 @@ function Btn({ children, onClick, primary, danger, ghost }: { children: React.Re
     }
 
     if (danger) {
-        return <button onClick={onClick} className={base} style={{ borderColor: "rgba(224,80,80,.4)", color: "#e05050", background: "transparent" }}>{children}</button>;
+        return <button onClick={onClick} className={base} style={{ borderColor: "rgba(239,68,68,.4)", color: "#ef4444", background: "transparent" }}>{children}</button>;
     }
 
     return <button onClick={onClick} className={base} style={{ borderColor: "var(--border)", color: "var(--muted-foreground)", background: "transparent" }}>{children}</button>;
@@ -161,14 +161,14 @@ function Btn({ children, onClick, primary, danger, ghost }: { children: React.Re
 
 const FormField = ({ label, children, error }: { label: string; children: React.ReactNode; error?: string }) => (
     <div>
-        <div className="text-[9px] sm:text-[10px] tracking-[0.18em] uppercase text-[var(--muted-foreground)] mb-1.5">{label}</div>
+        <div className="text-[10px] sm:text-[11px] tracking-[0.2em] uppercase text-[var(--muted-foreground)] mb-1.5 font-bold">{label}</div>
         {children}
-        {error && <div className="text-[9px] text-[#e05050] mt-1">{error}</div>}
+        {error && <div className="text-[10px] text-[#ef4444] mt-1 font-bold">{error}</div>}
     </div>
 );
 
-const inputCls = "w-full bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] text-[14px] font-mono px-3 py-2.5 outline-none focus:border-[#C8A97E] placeholder:text-[var(--muted-foreground)] placeholder:font-sans placeholder:italic transition-colors";
-const selectCls = "w-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] text-[14px] font-mono px-3 py-2 outline-none focus:border-[#C8A97E] transition-colors";
+const inputCls = "w-full bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] text-[12px] font-sans px-3 py-2 outline-none focus:border-[#3b82f6] placeholder:text-[var(--muted-foreground)] placeholder:italic transition-colors";
+const selectCls = "w-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] text-[12px] font-sans px-3 py-2 outline-none focus:border-[#3b82f6] transition-colors";
 
 // ─── Page ──────────────────────────────────────────────────────────────────────
 
@@ -499,12 +499,12 @@ export default function Utilisateurs() {
 
                 <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 mb-8">
                     <div className="flex-1">
-                        <div className="flex items-center gap-2 text-[#C8A97E] text-[14px] tracking-[0.22em] uppercase mb-3">
-                            <span className="w-1 h-1 rounded-full bg-[#C8A97E]" />
+                        <div className="flex items-center gap-2 text-[#3b82f6] text-[14px] tracking-[0.22em] uppercase mb-3">
+                            <span className="w-1 h-1 rounded-full bg-[#3b82f6]" />
                             Administration des accès
                         </div>
-                        <h1 className="font-['Playfair_Display'] text-[30px] sm:text-[32px] lg:text-[36px] font-bold text-[var(--foreground)] leading-tight mb-1">
-                            Gestion des <em className="text-[#C8A97E] italic">utilisateurs</em>
+                        <h1 className="font-['Inter'] text-[30px] sm:text-[32px] lg:text-[36px] font-bold text-[var(--foreground)] leading-tight mb-1">
+                            Gestion des <em className="text-[#3b82f6] not-italic">utilisateurs</em>
                         </h1>
                         <div className="text-[14px] text-[var(--muted-foreground)] tracking-wide">{safeUsers.length} comptes · {safeUsers.filter(u => u.status === "actif").length} actifs</div>
                     </div>
@@ -513,7 +513,7 @@ export default function Utilisateurs() {
                         {/* Actions groupées — admins seulement */}
                         {isAdmin && selected.size > 0 && (
                             <>
-                                <span className="text-[14px] text-[#C8A97E] border border-[rgba(200,169,126,.4)] px-3 py-2 text-center">
+                                <span className="text-[14px] text-[#3b82f6] border border-[rgba(59,130,246,.4)] px-3 py-2 text-center font-bold">
                                     {selected.size} sélectionné{selected.size > 1 ? "s" : ""}
                                 </span>
                                 <Btn onClick={() => openModal("suspend")}>Suspendre</Btn>
@@ -523,7 +523,7 @@ export default function Utilisateurs() {
                         {/* Créer utilisateur — admins seulement */}
                         {isAdmin && (
                             <button onClick={() => openModal("create")}
-                                className="flex items-center justify-center gap-2 bg-[#C8A97E] text-[var(--foreground)] text-[14px] tracking-[0.15em] px-5 py-2 hover:opacity-90 transition-opacity font-mono whitespace-nowrap">
+                                className="flex items-center justify-center gap-2 bg-[#3b82f6] text-white text-[14px] tracking-[0.15em] px-5 py-2 hover:opacity-90 transition-opacity font-sans font-bold whitespace-nowrap">
                                 + Nouvel utilisateur
                             </button>
                         )}
@@ -532,7 +532,7 @@ export default function Utilisateurs() {
                             <button
                                 onClick={() => { setShowSwitchAccount(true); setSwitchEmail(""); setSwitchPassword(""); setSwitchError(""); }}
                                 title="Changer de compte"
-                                className="w-9 h-9 border border-[var(--border)] flex items-center justify-center text-[var(--muted-foreground)] hover:border-[#C8A97E] hover:text-[#C8A97E] transition-all duration-200"
+                                className="w-9 h-9 border border-[var(--border)] flex items-center justify-center text-[var(--muted-foreground)] hover:border-[#3b82f6] hover:text-[#3b82f6] transition-all duration-200"
                             >
                                 <UserRoundCog className="h-4 w-4" />
                             </button>
@@ -552,7 +552,7 @@ export default function Utilisateurs() {
                     {(["liste", "roles", "journal"] as const).map(t => (
                         <button key={t} onClick={() => setActiveTab(t)}
                             className="px-3 sm:px-5 py-2.5 text-[10px] sm:text-[11px] tracking-[0.14em] uppercase border-b-2 transition-all capitalize whitespace-nowrap"
-                            style={{ borderColor: activeTab === t ? "#C8A97E" : "transparent", color: activeTab === t ? "#C8A97E" : "var(--muted-foreground)" }}>
+                            style={{ borderColor: activeTab === t ? "#3b82f6" : "transparent", color: activeTab === t ? "#3b82f6" : "var(--muted-foreground)" }}>
                             {t === "liste" ? "Liste" : t === "roles" ? "Rôles" : "Journal"}
                         </button>
                     ))}
@@ -566,7 +566,7 @@ export default function Utilisateurs() {
                             <div className="flex items-center gap-2 bg-[var(--background)] border border-[var(--border)] px-3 py-1.5 flex-1 min-w-[140px]">
                                 <span className="text-[var(--muted-foreground)] text-sm">⌕</span>
                                 <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Nom, email…"
-                                    className="bg-transparent text-[14px] text-[var(--foreground)] font-mono outline-none placeholder:text-[var(--muted-foreground)] placeholder:font-sans placeholder:italic w-full tracking-wide" />
+                                    className="bg-transparent text-[14px] text-[var(--foreground)] font-sans outline-none placeholder:text-[var(--muted-foreground)] placeholder:font-sans placeholder:italic w-full tracking-wide" />
                             </div>
                             <select value={filterRole} onChange={e => setFilterRole(e.target.value)}
                                 className={`${selectCls} w-full sm:w-auto text-[14px]`}>
@@ -586,7 +586,7 @@ export default function Utilisateurs() {
                             <table className="w-full border-collapse">
                                 <thead>
                                     <tr className="border-b border-[var(--border)] hidden lg:table-row" style={{ background: "rgba(255,255,255,.01)" }}>
-                                        <th className="w-10 px-4 py-3"><input type="checkbox" checked={selected.size === filtered.length && filtered.length > 0} onChange={toggleAll} className="accent-[#C8A97E]" /></th>
+                                        <th className="w-10 px-4 py-3"><input type="checkbox" checked={selected.size === filtered.length && filtered.length > 0} onChange={toggleAll} className="accent-[#3b82f6]" /></th>
                                         <th className="text-left px-4 py-3 text-[13px] tracking-[0.18em] text-[var(--muted-foreground)] uppercase font-normal">Utilisateur</th>
                                         <th className="text-left px-4 py-3 text-[13px] tracking-[0.18em] text-[var(--muted-foreground)] uppercase font-normal">Rôle</th>
                                         <th className="text-left px-4 py-3 text-[13px] tracking-[0.18em] text-[var(--muted-foreground)] uppercase font-normal">Département</th>
@@ -604,8 +604,8 @@ export default function Utilisateurs() {
 
                                         return (
                                             <tr key={u.id}
-                                                className="border-b border-[rgba(30,30,30,.6)] transition-colors cursor-pointer group lg:hover:bg-[rgba(200,169,126,.025)] block lg:table-row mb-4 lg:mb-0 border-0 lg:border-b bg-[var(--input)] lg:bg-transparent"
-                                                style={{ background: isSel ? "rgba(200,169,126,.04)" : undefined }}
+                                                className="border-b border-[rgba(30,30,30,.6)] transition-colors cursor-pointer group lg:hover:bg-[rgba(59,130,246,.025)] block lg:table-row mb-4 lg:mb-0 border-0 lg:border-b bg-[var(--input)] lg:bg-transparent"
+                                                style={{ background: isSel ? "rgba(59,130,246,.04)" : undefined }}
                                                 onClick={() => openModal("detail", u)}
                                             >
                                                 {/* Mobile view */}
@@ -617,7 +617,7 @@ export default function Utilisateurs() {
                                                                 checked={isSel}
                                                                 onChange={() => toggleSelect(u.id)}
                                                                 onClick={e => e.stopPropagation()}
-                                                                className="accent-[#C8A97E] mt-1 flex-shrink-0"
+                                                                className="accent-[#3b82f6] mt-1 flex-shrink-0"
                                                             />
                                                             <div className="flex items-start gap-3 flex-1 min-w-0">
                                                                 <UserAvatar user={u} size={40} />
@@ -638,10 +638,10 @@ export default function Utilisateurs() {
                                                         </div>
                                                         <div className="flex items-center gap-1 flex-shrink-0">
                                                             <button onClick={e => { e.stopPropagation(); openModal("detail", u); }}
-                                                                className="text-[12px] border border-[var(--border)] px-2 py-1 text-[var(--muted-foreground)] hover:border-[#C8A97E] hover:text-[#C8A97E] transition-all">Voir</button>
+                                                                className="text-[12px] border border-[var(--border)] px-2 py-1 text-[var(--muted-foreground)] hover:border-[#3b82f6] hover:text-[#3b82f6] transition-all">Voir</button>
                                                             {isAdmin && (
                                                                 <button onClick={e => { e.stopPropagation(); openModal("edit", u); }}
-                                                                    className="text-[12px] border border-[var(--border)] px-2 py-1 text-[var(--muted-foreground)] hover:border-[#C8A97E] hover:text-[#C8A97E] transition-all">✎</button>
+                                                                    className="text-[12px] border border-[var(--border)] px-2 py-1 text-[var(--muted-foreground)] hover:border-[#3b82f6] hover:text-[#3b82f6] transition-all">✎</button>
                                                             )}
                                                         </div>
                                                     </div>
@@ -649,13 +649,13 @@ export default function Utilisateurs() {
 
                                                 {/* Desktop view */}
                                                 <td className="hidden lg:table-cell px-4 py-3" onClick={e => { e.stopPropagation(); toggleSelect(u.id); }}>
-                                                    <input type="checkbox" checked={isSel} onChange={() => { }} className="accent-[#C8A97E]" />
+                                                    <input type="checkbox" checked={isSel} onChange={() => { }} className="accent-[#3b82f6]" />
                                                 </td>
                                                 <td className="hidden lg:table-cell px-4 py-3">
                                                     <div className="flex items-center gap-3">
                                                         <UserAvatar user={u} />
                                                         <div className="min-w-0">
-                                                            <div className="text-[13px] text-[var(--foreground)] tracking-wide group-hover:text-[#C8A97E] transition-colors">
+                                                            <div className="text-[13px] text-[var(--foreground)] tracking-wide group-hover:text-[#3b82f6] transition-colors">
                                                                 {u.firstName} {u.lastName}
                                                             </div>
                                                             <div className="text-[12px] text-[var(--muted-foreground)] truncate max-w-[180px]">{u.email}</div>
@@ -683,21 +683,21 @@ export default function Utilisateurs() {
                                                 <td className="hidden lg:table-cell px-4 py-3">
                                                     <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                                                         <button onClick={e => { e.stopPropagation(); openModal("detail", u); }}
-                                                            className="text-[12px] border border-[var(--border)] px-2 py-1 text-[var(--muted-foreground)] hover:border-[#C8A97E] hover:text-[#C8A97E] transition-all">Voir</button>
+                                                            className="text-[12px] border border-[var(--border)] px-2 py-1 text-[var(--muted-foreground)] hover:border-[#3b82f6] hover:text-[#3b82f6] transition-all">Voir</button>
                                                         {/* Éditer / Suspendre — admins seulement */}
                                                         {isAdmin && (
                                                             <>
                                                                 <button onClick={e => { e.stopPropagation(); openModal("edit", u); }}
-                                                                    className="text-[12px] border border-[var(--border)] px-2 py-1 text-[var(--muted-foreground)] hover:border-[#C8A97E] hover:text-[#C8A97E] transition-all">Éditer</button>
+                                                                    className="text-[12px] border border-[var(--border)] px-2 py-1 text-[var(--muted-foreground)] hover:border-[#3b82f6] hover:text-[#3b82f6] transition-all">Éditer</button>
                                                                 {u.status === "actif" ? (
                                                                     <button onClick={e => { e.stopPropagation(); openModal("suspend", u); }}
                                                                         className="text-[12px] border border-[rgba(224,80,80,.2)] px-2 py-1 text-[#e05050] hover:bg-[rgba(224,80,80,.05)] transition-all">Suspendre</button>
                                                                 ) : u.status === "suspendu" ? (
                                                                     <button onClick={e => { e.stopPropagation(); handleStatusChange(u.id, "actif"); }}
-                                                                        className="text-[12px] border border-[rgba(74,222,128,.3)] px-2 py-1 text-[#4ade80] hover:bg-[rgba(74,222,128,.05)] transition-all">Réactiver</button>
+                                                                        className="text-[12px] border border-[rgba(16,185,129,.3)] px-2 py-1 text-[#10b981] hover:bg-[rgba(16,185,129,.05)] transition-all">Réactiver</button>
                                                                 ) : u.status === "en_attente" || u.status === "inactif" ? (
                                                                     <button onClick={e => { e.stopPropagation(); handleStatusChange(u.id, "actif"); }}
-                                                                        className="text-[12px] border border-[rgba(74,222,128,.3)] px-2 py-1 text-[#4ade80] hover:bg-[rgba(74,222,128,.05)] transition-all">Activer</button>
+                                                                        className="text-[12px] border border-[rgba(16,185,129,.3)] px-2 py-1 text-[#10b981] hover:bg-[rgba(16,185,129,.05)] transition-all">Activer</button>
                                                                 ) : null}
                                                             </>
                                                         )}
@@ -738,9 +738,9 @@ export default function Utilisateurs() {
                                                     onClick={() => setUserPage(p)}
                                                     className="w-7 h-7 border text-[11px] transition-all flex-shrink-0"
                                                     style={{
-                                                        borderColor: p === userPage ? "#C8A97E" : "var(--border)",
-                                                        background: p === userPage ? "rgba(200,169,126,.1)" : "transparent",
-                                                        color: p === userPage ? "#C8A97E" : "var(--muted-foreground)",
+                                                        borderColor: p === userPage ? "#3b82f6" : "var(--border)",
+                                                        background: p === userPage ? "rgba(59,130,246,.1)" : "transparent",
+                                                        color: p === userPage ? "#3b82f6" : "var(--muted-foreground)",
                                                     }}
                                                 >{p}</button>
                                             )
@@ -772,10 +772,10 @@ export default function Utilisateurs() {
                             }[key as Role] || [];
 
                             return (
-                                <div key={key} className="bg-[var(--card)] border border-[var(--border)] p-4 lg:p-6 hover:border-[#C8A97E] transition-all group">
+                                <div key={key} className="bg-[var(--card)] border border-[var(--border)] p-4 lg:p-6 hover:border-[#3b82f6] transition-all group">
                                     <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 mb-4">
                                         <div className="flex items-start gap-4">
-                                            <div className="w-10 h-10 border flex items-center justify-center text-lg transition-colors group-hover:border-[#C8A97E] flex-shrink-0"
+                                            <div className="w-10 h-10 border flex items-center justify-center text-lg transition-colors group-hover:border-[#3b82f6] flex-shrink-0"
                                                 style={{ borderColor: rc.border, background: rc.bg }}>
                                                 <span style={{ color: rc.color }}>◈</span>
                                             </div>
@@ -786,7 +786,7 @@ export default function Utilisateurs() {
                                         </div>
                                         <div className="flex flex-col sm:flex-row sm:items-center gap-2 lg:gap-3 w-full lg:w-auto">
                                             <span className="text-[11px] text-[var(--muted-foreground)]">{roleUsers.length} utilisateur{roleUsers.length !== 1 ? "s" : ""}</span>
-                                            <button onClick={() => openPermissionConfig(key as Role)} className="text-[10px] border border-[var(--border)] px-3 py-1.5 text-[var(--muted-foreground)] hover:border-[#C8A97E] hover:text-[#C8A97E] transition-all whitespace-nowrap">
+                                            <button onClick={() => openPermissionConfig(key as Role)} className="text-[10px] border border-[var(--border)] px-3 py-1.5 text-[var(--muted-foreground)] hover:border-[#3b82f6] hover:text-[#3b82f6] transition-all whitespace-nowrap">
                                                 Configurer →
                                             </button>
                                         </div>
@@ -853,13 +853,13 @@ export default function Utilisateurs() {
                             <div className="flex gap-1 w-full lg:w-auto">
                                 <button
                                     onClick={() => { window.location.href = '/activity-logs/export?format=csv'; }}
-                                    className="flex-1 lg:flex-none text-[11px] border border-[var(--border)] px-3 py-1.5 text-[var(--muted-foreground)] hover:border-[#C8A97E] hover:text-[#C8A97E] transition-all tracking-wide whitespace-nowrap"
+                                    className="flex-1 lg:flex-none text-[11px] border border-[var(--border)] px-3 py-1.5 text-[var(--muted-foreground)] hover:border-[#3b82f6] hover:text-[#3b82f6] transition-all tracking-wide whitespace-nowrap font-bold"
                                 >
                                     ↓ Excel
                                 </button>
                                 <button
                                     onClick={() => { window.location.href = '/activity-logs/export?format=word'; }}
-                                    className="flex-1 lg:flex-none text-[11px] border border-[var(--border)] px-3 py-1.5 text-[var(--muted-foreground)] hover:border-[#C8A97E] hover:text-[#C8A97E] transition-all tracking-wide whitespace-nowrap"
+                                    className="flex-1 lg:flex-none text-[11px] border border-[var(--border)] px-3 py-1.5 text-[var(--muted-foreground)] hover:border-[#3b82f6] hover:text-[#3b82f6] transition-all tracking-wide whitespace-nowrap font-bold"
                                 >
                                     ↓ Word
                                 </button>
@@ -880,13 +880,13 @@ export default function Utilisateurs() {
                                     {paginatedLogs.map((log, i) => {
                                         const u = safeUsers.find(u => u.id === log.userId);
                                         const actionColors: Record<string, string> = {
-                                            "Connexion": "#4ade80", "Consultation document": "#C8A97E",
-                                            "Téléchargement": "#7E9BC8", "Création document": "#9BC87E", "Export PDF": "#C87E9B",
+                                            "Connexion": "#10b981", "Consultation document": "#3b82f6",
+                                            "Téléchargement": "#6366f1", "Création document": "#8b5cf6", "Export PDF": "#ec4899",
                                         };
                                         const color = actionColors[log.action] || "#888";
 
                                         return (
-                                            <tr key={i} className="border-b border-[rgba(30,30,30,.6)] hover:bg-[rgba(200,169,126,.025)] transition-colors block lg:table-row mb-4 lg:mb-0 border-0 lg:border-b bg-[var(--input)] lg:bg-transparent p-4 lg:p-0">
+                                            <tr key={i} className="border-b border-[rgba(30,30,30,.6)] hover:bg-[rgba(59,130,246,.025)] transition-colors block lg:table-row mb-4 lg:mb-0 border-0 lg:border-b bg-[var(--input)] lg:bg-transparent p-4 lg:p-0">
                                                 <td className="px-0 lg:px-5 py-2 lg:py-3 text-[11px] text-[var(--muted-foreground)] font-mono block lg:table-cell before:content-['Date:'] before:text-[var(--muted-foreground)] before:mr-2 lg:before:content-none">
                                                     <span className="lg:hidden text-[var(--foreground)]">{log.date}</span>
                                                     <span className="hidden lg:inline">{log.date}</span>
@@ -945,9 +945,9 @@ export default function Utilisateurs() {
                                                     onClick={() => setLogPage(p)}
                                                     className="w-7 h-7 border text-[11px] transition-all flex-shrink-0"
                                                     style={{
-                                                        borderColor: p === logPage ? "#C8A97E" : "var(--border)",
-                                                        background: p === logPage ? "rgba(200,169,126,.1)" : "transparent",
-                                                        color: p === logPage ? "#C8A97E" : "var(--muted-foreground)",
+                                                        borderColor: p === logPage ? "#3b82f6" : "var(--border)",
+                                                        background: p === logPage ? "rgba(59,130,246,.1)" : "transparent",
+                                                        color: p === logPage ? "#3b82f6" : "var(--muted-foreground)",
                                                     }}
                                                 >
                                                     {p}
@@ -1017,7 +1017,7 @@ export default function Utilisateurs() {
                             </div>
                         </div>
                         <div className="text-center sm:text-right flex-shrink-0">
-                            <div className="font-['Playfair_Display'] text-[24px] sm:text-[28px] text-[#C8A97E]">{selectedUser.actionsCount}</div>
+                            <div className="font-sans font-bold text-[24px] sm:text-[28px] text-[#3b82f6]">{selectedUser.actionsCount}</div>
                             <div className="text-[10px] text-[var(--muted-foreground)] tracking-widest uppercase">Actions totales</div>
                         </div>
                     </div>
@@ -1033,7 +1033,7 @@ export default function Utilisateurs() {
                         <div className="text-[10px] tracking-[0.18em] uppercase text-[var(--muted-foreground)] mb-3">Permissions actives</div>
                         <div className="flex flex-wrap gap-2">
                             {selectedUser.permissions.map(p => (
-                                <span key={p} className="text-[10px] px-2 py-1 border border-[rgba(200,169,126,.3)] text-[#C8A97E] bg-[rgba(200,169,126,.07)] flex items-center gap-1.5">
+                                <span key={p} className="text-[10px] px-2 py-1 border border-[rgba(59,130,246,.3)] text-[#3b82f6] bg-[rgba(59,130,246,.07)] flex items-center gap-1.5 font-bold">
                                     {permIcons[p] || "●"} {p}
                                 </span>
                             ))}
@@ -1101,12 +1101,12 @@ export default function Utilisateurs() {
                                 };
 
                                 return (
-                                    <div key={permission} className="flex items-start gap-3 p-3 bg-[var(--input)] border border-[var(--border)] hover:border-[#C8A97E] transition-colors rounded">
+                                    <div key={permission} className="flex items-start gap-3 p-3 bg-[var(--input)] border border-[var(--border)] hover:border-[#3b82f6] transition-colors rounded">
                                         <input
                                             type="checkbox"
                                             checked={isChecked}
                                             onChange={() => handlePermissionChange(permission)}
-                                            className="mt-1 accent-[#C8A97E]"
+                                            className="mt-1 accent-[#3b82f6]"
                                         />
                                         <div className="flex-1">
                                             <div className="text-[12px] text-[var(--foreground)] font-semibold capitalize">{permission}</div>
@@ -1116,8 +1116,8 @@ export default function Utilisateurs() {
                                 );
                             })}
                         </div>
-                        <div className="mt-6 p-3 bg-[rgba(200,169,126,.05)] border border-[rgba(200,169,126,.2)] rounded">
-                            <div className="text-[10px] text-[#C8A97E] tracking-widest uppercase">Résumé</div>
+                        <div className="mt-6 p-3 bg-[rgba(59,130,246,.05)] border border-[rgba(59,130,246,.2)] rounded">
+                            <div className="text-[10px] text-[#3b82f6] tracking-widest uppercase font-bold">Résumé</div>
                             <div className="text-[12px] text-[var(--muted-foreground)] mt-2">
                                 {(rolePermissions[selectedRole] || []).length === 0
                                     ? "Aucune permission sélectionnée"
@@ -1126,7 +1126,7 @@ export default function Utilisateurs() {
                             {(rolePermissions[selectedRole] || []).length > 0 && (
                                 <div className="flex flex-wrap gap-2 mt-3">
                                     {(rolePermissions[selectedRole] || []).map(p => (
-                                        <span key={p} className="text-[10px] px-2 py-1 bg-[rgba(200,169,126,.1)] border border-[#C8A97E] text-[#C8A97E] rounded capitalize">
+                                        <span key={p} className="text-[10px] px-2 py-1 bg-[rgba(59,130,246,.1)] border border-[#3b82f6] text-[#3b82f6] rounded capitalize font-bold">
                                             {p}
                                         </span>
                                     ))}

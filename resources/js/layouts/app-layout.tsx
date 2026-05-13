@@ -7,25 +7,35 @@ import { useRole } from "@/hooks/useRole";
 
 const styleSheet = `
 :root {
-  --primary: #C8A97E;
-  --secondary: #7E9BC8;
-  --accent: #C87E9B;
+  --primary: #3b82f6;
+  --secondary: #60a5fa;
+  --accent: #8b5cf6;
   --background: #fff;
-  --text: #000;
-  --textLight: #333;
-  --textGray: #666;
-  --textDark: #999;
-  --backgroundDark: #f5f5f0;
-  --backgroundDarker: #e5e5e5;
-  --backgroundDarkest: #d5d5d5;
-  --border: #ccc;
-  --hover: #aaa;
-  --offWhite: #f5f5f0;
+  --text: #111827;
+  --textLight: #374151;
+  --textGray: #6b7280;
+  --textDark: #9ca3af;
+  --backgroundDark: #f9fafb;
+  --backgroundDarker: #f3f4f6;
+  --backgroundDarkest: #e5e7eb;
+  --border: #e5e7eb;
+  --hover: #d1d5db;
+  --offWhite: #f9fafb;
   --black: #000;
-  --brown: #5a4a35;
-  --gray: #666;
-  --grayLight: #999;
-  --grayDark: #333;
+  --brown: #3b82f6;
+  --gray: #6b7280;
+  --grayLight: #d1d5db;
+  --grayDark: #374151;
+  --success: #22c55e;
+  --info: #3b82f6;
+  --warning: #f59e0b;
+  --error: #ef4444;
+  --danger: #dc2626;
+  --foreground: #111827;
+  --muted-foreground: #6b7280;
+  --white: #fff;
+  --card: #ffffff;
+  --input: #f9fafb;
 }
 `;
 
@@ -204,6 +214,7 @@ interface PageProps {
         user: User;
         notifications?: AppNotification[];
     };
+    pending_users_count?: number;
     [key: string]: unknown;
 }
 
@@ -213,7 +224,6 @@ const navLinks = [
     { icon: "◉", label: "Recherche", href: "/search" },
     { icon: "▣", label: "Utilisateurs", href: "/users" },
     { icon: "盾", label: "Accès", href: "/super-admin/users", superAdminOnly: true },
-    { icon: "◎", label: "Paramètres", href: "/settings" },
 ];
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
@@ -223,10 +233,29 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     const [collapsed, setCollapsed] = useState(false);
     const [mobileOpen, setMobileOpen] = useState(false);
     const [showNotifications, setShowNotifications] = useState(false);
+    const [showPendingPopup, setShowPendingPopup] = useState(false);
     const notifRef = useRef<HTMLDivElement>(null);
 
     const sideW = collapsed ? 64 : 220;
-    const notifications = auth?.notifications ?? [];
+    const pendingCount = (usePage().props as any).pending_users_count ?? 0;
+    const dbNotifications = auth?.notifications ?? [];
+    
+    // Notifications réelles + notification virtuelle pour Super Admin
+    const notifications = [...dbNotifications];
+    if (user.role === 'super_admin' && pendingCount > 0) {
+        notifications.unshift({
+            id: 'pending-users-virtual',
+            data: {
+                title: 'Utilisateurs en attente',
+                message: `Il y a ${pendingCount} utilisateur(s) en attente d'activation.`,
+                author_name: 'Système'
+            },
+            created_at: new Date().toISOString(),
+            read_at: null,
+            isVirtual: true
+        } as any);
+    }
+    
     const unreadCount = notifications.filter(n => !n.read_at).length;
 
     // Fermer le popover si on clique en dehors
@@ -241,35 +270,30 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         return () => document.removeEventListener("mousedown", handleClickOutside);
     }, []);
 
-    // Déconnexion automatique à la fermeture de l'onglet / fenêtre
+    // Notification périodique pour les utilisateurs en attente (Super Admin uniquement)
     useEffect(() => {
-        const handlePageHide = (event: PageTransitionEvent) => {
-            // event.persisted = true → page va en bfcache (ex: bouton retour), pas une fermeture
-            if (event.persisted) return;
+        if (user.role !== 'super_admin') return;
 
-            // Vérifier si c'est un rechargement (F5) : sessionStorage survit aux rechargements
-            // mais est effacé à la fermeture de l'onglet
-            const reloadFlag = '__archival_reload__';
-            const isReload = sessionStorage.getItem(reloadFlag) === '1';
-            sessionStorage.setItem(reloadFlag, '1');
-
-            if (isReload) return; // F5 → ne pas déconnecter
-
-            // Récupérer le token CSRF depuis le meta tag
-            const token = document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]')?.content ?? '';
-
-            const formData = new FormData();
-            formData.append('_token', token);
-
-            navigator.sendBeacon('/logout', formData);
+        const checkPending = () => {
+            const count = (usePage().props as any).pending_users_count ?? 0;
+            if (count > 0) {
+                setShowPendingPopup(true);
+                setTimeout(() => setShowPendingPopup(false), 6000); // Disparaît après 6 secondes
+            }
         };
 
-        // Réinitialiser le flag de rechargement à chaque chargement de page
-        sessionStorage.removeItem('__archival_reload__');
+        // Premier check après 5 secondes pour ne pas spammer au chargement immédiat
+        const initialTimeout = setTimeout(checkPending, 5000);
 
-        window.addEventListener('pagehide', handlePageHide);
-        return () => window.removeEventListener('pagehide', handlePageHide);
-    }, []);
+        // Intervalle de 5 minutes (300 000 ms)
+        const interval = setInterval(checkPending, 300000);
+
+        return () => {
+            clearTimeout(initialTimeout);
+            clearInterval(interval);
+        };
+    }, [user.role]);
+
 
     const markAsRead = (id: string) => {
         router.post(`/notifications/${id}/read`, {}, { preserveScroll: true });
@@ -285,7 +309,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     const url = usePage().url;
 
     return (
-        <div className="min-h-screen bg-[var(--background)] text-[var(--text)] font-mono flex">
+        <div className="min-h-screen bg-[var(--background)] text-[var(--text)] font-[Inter,sans-serif] flex">
             {/* Mobile overlay */}
             {mobileOpen && (
                 <div
@@ -296,7 +320,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
             {/* Sidebar */}
             <aside
-                className={`fixed top-0 left-0 h-full bg-[var(--offWhite)] border-r border-[var(--border)] flex flex-col z-15 transition-all duration-300 ${mobileOpen ? 'translate-x-0' : '-translate-x-full sm:translate-x-0'
+                className={`fixed top-0 left-0 h-full bg-[var(--offWhite)] border-r border-[var(--border)] flex flex-col z-35 transition-all duration-300 ${mobileOpen ? 'translate-x-0' : '-translate-x-full sm:translate-x-0'
                     }`}
                 style={{ width: `${sideW}px` }}
             >
@@ -304,7 +328,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 <div className="flex items-center gap-3 px-4 py-5 border-b border-[var(--border)] min-h-[65px]">
                     <span className="text-xl text-[var(--primary)] flex-shrink-0"><FolderLock /></span>
                     {!collapsed && (
-                        <span className="text-base tracking-[0.22em] text-[var(--text)] font-mono whitespace-nowrap">ARCHIVAL-X</span>
+                        <span className="text-lg tracking-[0.22em] text-[var(--text)] font-bold whitespace-nowrap">ARCHIVAL-X</span>
                     )}
                 </div>
 
@@ -330,9 +354,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                             <Link
                                 key={l.label}
                                 href={l.href}
+                                onClick={() => setMobileOpen(false)}
                                 className="flex items-center rounded-md shadow-lg gap-3 px-3 py-2.5 transition-all group no-underline"
                                 style={{
-                                    backgroundColor: active ? "rgba(255, 221, 174, 0.7)" : "transparent",
+                                    backgroundColor: active ? "rgba(59, 130, 246, 0.1)" : "transparent",
                                     borderLeft: active ? "2px solid var(--primary)" : "2px solid transparent",
                                 }}
                             >
@@ -340,7 +365,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                                     {l.icon}
                                 </span>
                                 {!collapsed && (
-                                    <span className="text-[14px] tracking-widest whitespace-nowrap transition-colors font-mono" style={{ color: active ? "var(--textLight)" : "var(--textGray)" }}>
+                                    <span className="text-[12px] tracking-widest whitespace-nowrap transition-colors font-bold" style={{ color: active ? "var(--primary)" : "var(--textGray)" }}>
                                         {l.label}
                                     </span>
                                 )}
@@ -355,7 +380,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                         className="w-full border border-[var(--primary)] text-[var(--primary)] text-[11px] tracking-[0.15em] px-3 py-2 font-mono flex items-center justify-center gap-2 hover:bg-[var(--primary)] hover:text-[var(--offWhite)] transition-all duration-300 cursor-pointer group"
                     >
                         <LogOut className="h-[16px] w-[16px] flex-shrink-0" />
-                        {!collapsed && <span className="text-[13px]">Déconnexion</span>}
+                        {!collapsed && <span className="text-[12px] font-bold">Déconnexion</span>}
                     </button>
                 </div>
                 {/* Info Utilisateur (Bas de page Sidebar) */}
@@ -366,8 +391,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                         </div>
                         {!collapsed && (
                             <div className="flex-1 min-w-0">
-                                <p className="text-[11px] text-[var(--text)] tracking-wide truncate capitalize">{user.name} {user.last_name}</p>
-                                <p className="text-[10px] tracking-widest text-[var(--primary)] uppercase">{user.role}</p>
+                                <p className="text-[12px] text-[var(--text)] tracking-wide truncate capitalize font-bold">{user.name} {user.last_name}</p>
+                                <p className="text-[10px] tracking-widest text-[var(--primary)] uppercase font-bold">{user.role}</p>
                             </div>
                         )}
                     </div>
@@ -401,7 +426,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                         </button>
                         <div>
                             <p className="text-[11px] text-[var(--textGray)] tracking-[0.2em] uppercase mb-0.5">{greeting},</p>
-                            <h2 className="text-[14px] sm:text-[15px] text-[var(--text)] tracking-wide capitalize">{user.name} {user.last_name}</h2>
+                            <h2 className="text-[13px] sm:text-[14px] text-[var(--text)] tracking-wide capitalize font-bold">{user.name} {user.last_name}</h2>
                         </div>
                     </div>
                     <div className="flex items-center gap-3">
@@ -421,11 +446,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
                             {/* Notifications Popover */}
                             {showNotifications && (
-                                <div className="fixed sm:absolute left-1/2 sm:left-auto -translate-x-1/2 sm:translate-x-0 top-16 sm:top-auto sm:right-0 sm:mt-2 w-[92vw] sm:w-80 bg-[var(--background)] border border-[var(--border)] shadow-2xl z-50 rounded-sm overflow-hidden flex flex-col font-mono">
+                                <div className="fixed sm:absolute left-1/2 sm:left-auto -translate-x-1/2 sm:translate-x-0 top-16 sm:top-auto sm:right-0 sm:mt-2 w-[92vw] sm:w-80 bg-[var(--background)] border border-[var(--border)] shadow-2xl z-50 rounded-sm overflow-hidden flex flex-col font-[Inter,sans-serif]">
                                     <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--border)] bg-[var(--background)]">
-                                        <span className="text-[11px] text-[var(--primary)] tracking-widest uppercase">Notifications</span>
+                                        <span className="text-[12px] text-[var(--primary)] tracking-widest uppercase font-bold">Notifications</span>
                                         {unreadCount > 0 && (
-                                            <button onClick={markAllAsRead} className="text-[10px] text-[var(--textGray)] hover:text-[var(--text)] transition-colors">
+                                            <button onClick={markAllAsRead} className="text-[11px] text-[var(--textGray)] hover:text-[var(--text)] transition-colors font-medium">
                                                 Tout marquer lu
                                             </button>
                                         )}
@@ -434,12 +459,27 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                                         {notifications.length === 0 ? (
                                             <div className="p-6 text-center text-[var(--textGray)] text-[11px]">Aucune notification</div>
                                         ) : (
-                                            notifications.map((n) => (
-                                                <div key={n.id} className={`p-4 border-b border-[var(--border)] last:border-0 relative group transition-colors ${n.read_at ? 'opacity-60' : 'bg-[var(--backgroundDark)] hover:bg-[var(--backgroundDarker)]'}`}>
-                                                    <p className="text-[11px] text-[var(--text)] mb-1 leading-relaxed pr-6">{n.data?.message}</p>
-                                                    <p className="text-[9px] text-[var(--textGray)]">{new Date(n.created_at).toLocaleString('fr-FR')}</p>
+                                            notifications.map((n: any) => (
+                                                <div key={n.id} className={`p-4 border-b border-[var(--border)] last:border-0 relative group transition-colors ${n.read_at ? 'opacity-60' : 'bg-[var(--backgroundDark)] hover:bg-[var(--backgroundDarker)]'} ${n.isVirtual ? 'border-l-2 border-[var(--primary)]' : ''}`}>
+                                                    <p className={`text-[12px] mb-1 leading-relaxed pr-6 ${n.isVirtual ? 'text-[var(--primary)] font-bold' : 'text-[var(--text)]'}`}>
+                                                        {n.data?.message}
+                                                    </p>
+                                                    <div className="flex items-center justify-between">
+                                                        <p className="text-[11px] text-[var(--textGray)]">
+                                                            {n.isVirtual ? 'À l\'instant' : new Date(n.created_at).toLocaleString('fr-FR')}
+                                                        </p>
+                                                        {n.isVirtual && (
+                                                            <Link 
+                                                                href="/super-admin/users" 
+                                                                onClick={() => setShowNotifications(false)}
+                                                                className="text-[11px] uppercase tracking-tighter text-[var(--primary)] hover:underline font-bold"
+                                                            >
+                                                                Gérer →
+                                                            </Link>
+                                                        )}
+                                                    </div>
 
-                                                    {!n.read_at && (
+                                                    {!n.read_at && !n.isVirtual && (
                                                         <button
                                                             onClick={() => markAsRead(n.id)}
                                                             className="absolute top-4 right-4 text-[var(--textGray)] opacity-0 group-hover:opacity-100 transition-all hover:text-[var(--primary)]"
@@ -481,11 +521,41 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                         </div>
                     </div>
                 </div>
+
+                {/* Popup de notification pour utilisateurs en attente */}
+                {showPendingPopup && (
+                    <div className="fixed bottom-8 right-8 z-[100] animate-in fade-in slide-in-from-bottom-4 duration-500">
+                        <div className="bg-[var(--offWhite)] border-2 border-[var(--primary)] p-5 shadow-2xl flex items-center gap-4 max-w-sm">
+                            <div className="w-10 h-10 bg-[var(--primary)] flex items-center justify-center text-white shrink-0">
+                                <Bell className="h-5 w-5" />
+                            </div>
+                            <div className="flex-1">
+                                <p className="text-[11px] uppercase tracking-widest text-[var(--primary)] font-bold mb-1">Attention Super Admin</p>
+                                <p className="text-[13px] text-[var(--text)] leading-tight font-medium">
+                                    Il y a des utilisateurs en attente d'activation.
+                                </p>
+                                <Link 
+                                    href="/super-admin/users" 
+                                    onClick={() => setShowPendingPopup(false)}
+                                    className="inline-block mt-2 text-[10px] uppercase tracking-tighter text-[var(--primary)] hover:underline font-bold"
+                                >
+                                    Gérer les accès →
+                                </Link>
+                            </div>
+                            <button 
+                                onClick={() => setShowPendingPopup(false)}
+                                className="text-[var(--textDark)] hover:text-[var(--primary)] transition-colors"
+                            >
+                                <X className="h-4 w-4" />
+                            </button>
+                        </div>
+                    </div>
+                )}
             </main>
 
             {/* Injections globales de polices si absentes */}
             <style>{`
-                @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Mono:wght@300;400&display=swap');
+                @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
                 ${styleSheet}
             `}</style>
         </div>

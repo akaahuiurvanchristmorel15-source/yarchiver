@@ -46,10 +46,10 @@ const recentSearches: string[] = ["contrat", "rapport audit", "procès-verbal", 
 // ─── Helpers ───────────────────────────────────────────────────────────────────
 
 const statusConfig: Record<string, { color: string; bg: string; border: string; label: string }> = {
-    actif: { color: "#4ade80", bg: "rgba(74,222,128,.08)", border: "rgba(74,222,128,.3)", label: "● Actif" },
-    archivé: { color: "#C8A97E", bg: "rgba(200,169,126,.08)", border: "rgba(200,169,126,.3)", label: "◌ Archivé" },
-    confidentiel: { color: "#C87E9B", bg: "rgba(200,126,155,.08)", border: "rgba(200,126,155,.3)", label: "▲ Confidentiel" },
-    détruit: { color: "var(--muted-foreground)", bg: "rgba(80,80,80,.08)", border: "rgba(80,80,80,.3)", label: "✕ Détruit" },
+    actif: { color: "var(--success)", bg: "rgba(34,197,94,.08)", border: "rgba(34,197,94,.3)", label: "● Actif" },
+    archivé: { color: "var(--primary)", bg: "rgba(59,130,246,.08)", border: "rgba(59,130,246,.3)", label: "◌ Archivé" },
+    confidentiel: { color: "var(--warning)", bg: "rgba(245,158,11,.08)", border: "rgba(245,158,11,.3)", label: "▲ Confidentiel" },
+    détruit: { color: "var(--textDark)", bg: "rgba(148,163,184,.08)", border: "rgba(148,163,184,.3)", label: "✕ Détruit" },
 };
 
 const formatIcon: Record<string, string> = {
@@ -67,21 +67,21 @@ function ResultCard({ result, query, canExportDocuments }: { result: SearchResul
         const parts = text.split(regex);
         return parts.map((part, i) =>
             regex.test(part)
-                ? <mark key={i} style={{ background: "rgba(200,169,126,.3)", color: "#C8A97E", borderRadius: "1px" }}>{part}</mark>
+                ? <mark key={i} style={{ background: "rgba(59,130,246,.2)", color: "var(--primary)", borderRadius: "1px" }}>{part}</mark>
                 : part
         );
     };
 
     return (
-        <div className="group border border-[var(--border)] rounded-md shadow-md bg-[var(--card)] hover:border-[#C8A97E] transition-all duration-300 p-3 sm:p-5">
+        <div className="group border border-[var(--border)] rounded-md shadow-md bg-[var(--card)] hover:border-[#3b82f6] transition-all duration-300 p-3 sm:p-5">
             <div className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4">
-                <div className="w-8 h-8 sm:w-10 sm:h-10 flex-shrink-0 bg-[var(--background)] border border-[var(--border)] flex items-center justify-center text-lg group-hover:border-[#C8A97E] transition-colors">
+                <div className="w-8 h-8 sm:w-10 sm:h-10 flex-shrink-0 bg-[var(--background)] border border-[var(--border)] flex items-center justify-center text-lg group-hover:border-[#3b82f6] transition-colors">
                     {formatIcon[result.format] || "📄"}
                 </div>
                 <div className="flex-1 min-w-0">
                     <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-3 mb-2">
                         <div className="flex-1 min-w-0">
-                            <h3 className="text-[12px] sm:text-[13px] text-[var(--foreground)] tracking-wide group-hover:text-[#C8A97E] transition-colors mb-1 truncate">
+                            <h3 className="text-[12px] sm:text-[13px] text-[var(--foreground)] tracking-wide group-hover:text-[#3b82f6] transition-colors mb-1 truncate">
                                 {highlight(result.title)}
                             </h3>
                             <div className="flex flex-wrap items-center gap-1 sm:gap-3">
@@ -111,7 +111,7 @@ function ResultCard({ result, query, canExportDocuments }: { result: SearchResul
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
                         {result.tags.map((tag) => (
-                            <span key={tag} className="text-[12px] border border-[var(--border)] px-2 py-0.5 text-[var(--muted-foreground)] tracking-wide hover:border-[#C8A97E] hover:text-[#C8A97E] cursor-pointer transition-colors truncate">
+                            <span key={tag} className="text-[12px] border border-[var(--border)] px-2 py-0.5 text-[var(--muted-foreground)] tracking-wide hover:border-[#3b82f6] hover:text-[#3b82f6] cursor-pointer transition-colors truncate">
                                 #{tag}
                             </span>
                         ))}
@@ -119,12 +119,12 @@ function ResultCard({ result, query, canExportDocuments }: { result: SearchResul
                 </div>
             </div>
             <div className="flex flex-wrap items-center gap-2 mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-[var(--border)] opacity-0 group-hover:opacity-100 transition-opacity">
-                <button onClick={() => router.visit(`/documents/${result.id}/viewer`)} className="text-[10px] sm:text-[11px] border border-[var(--border)] px-3 sm:px-4 py-1.5 text-[var(--muted-foreground)] hover:border-[#C8A97E] hover:text-[#C8A97E] transition-all tracking-wide whitespace-nowrap">Consulter</button>
+                <button onClick={() => router.visit(`/documents/${result.id}/viewer`)} className="text-[10px] sm:text-[11px] border border-[var(--border)] px-3 sm:px-4 py-1.5 text-[var(--muted-foreground)] hover:border-[#3b82f6] hover:text-[#3b82f6] transition-all tracking-wide whitespace-nowrap">Consulter</button>
                 {canExportDocuments && (
-                    <button onClick={() => { window.location.href = `/documents/${result.id}`; }} className="text-[10px] sm:text-[11px] border border-[var(--border)] px-3 sm:px-4 py-1.5 text-[var(--muted-foreground)] hover:border-[#C8A97E] hover:text-[#C8A97E] transition-all tracking-wide whitespace-nowrap">↓ Télécharger</button>
+                    <button onClick={() => { window.location.href = `/documents/${result.id}`; }} className="text-[10px] sm:text-[11px] border border-[var(--border)] px-3 sm:px-4 py-1.5 text-[var(--muted-foreground)] hover:border-[#3b82f6] hover:text-[#3b82f6] transition-all tracking-wide whitespace-nowrap">↓ Télécharger</button>
                 )}
                 {result.status === "confidentiel" && (
-                    <span className="text-[10px] text-[#C87E9B] border border-[rgba(200,126,155,.3)] px-3 py-1.5 ml-auto tracking-wide whitespace-nowrap">▲ Archive stratégique</span>
+                    <span className="text-[10px] text-[#6366f1] border border-[rgba(99,102,241,.3)] px-3 py-1.5 ml-auto tracking-wide whitespace-nowrap">▲ Archive stratégique</span>
                 )}
             </div>
         </div>
@@ -176,7 +176,7 @@ export default function Search() {
     const activeFilters = [filterCat, filterDept, filterFormat, filterStatus].filter(f => f !== "" && f !== "Tous").length
         + (dateFrom ? 1 : 0) + (dateTo ? 1 : 0);
 
-    const inputCls = "bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] text-[10px] sm:text-xs font-mono px-3 sm:px-4 py-2 outline-none focus:border-[#C8A97E] transition-colors w-full placeholder:text-[var(--muted-foreground)] placeholder:font-sans placeholder:italic tracking-wide";
+    const inputCls = "bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] text-[10px] sm:text-xs font-sans px-3 sm:px-4 py-2 outline-none focus:border-[#3b82f6] transition-colors w-full placeholder:text-[var(--muted-foreground)] placeholder:font-sans placeholder:italic tracking-wide";
 
     return (
         <>
@@ -187,12 +187,12 @@ export default function Search() {
                 {/* Header */}
                 <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 lg:gap-0 mb-8">
                     <div>
-                        <div className="flex items-center gap-2 text-[#C8A97E] text-[14px] tracking-[0.22em] uppercase mb-3">
-                            <span className="w-1 h-1 rounded-full bg-[#C8A97E]" />
+                        <div className="flex items-center gap-2 text-[#3b82f6] text-[14px] tracking-[0.22em] uppercase mb-3">
+                            <span className="w-1 h-1 rounded-full bg-[#3b82f6]" />
                             Moteur de recherche
                         </div>
-                        <h1 className="font-['Playfair_Display'] text-[30px] sm:text-[32px] lg:text-[34px] font-bold text-[var(--foreground)] leading-tight">
-                            Recherche d'<em className="text-[#C8A97E] italic">archives</em>
+                        <h1 className="font-['Inter'] text-[30px] sm:text-[32px] lg:text-[34px] font-bold text-[var(--foreground)] leading-tight">
+                            Recherche d'<em className="text-[#3b82f6] italic font-normal">archives</em>
                         </h1>
                     </div>
                     <div className="flex items-center gap-2 sm:gap-3 text-[14px] sm:text-[14px] text-[var(--text)] tracking-wide flex-shrink-0">
@@ -200,7 +200,7 @@ export default function Search() {
                             {totalIndexed ?? 0} documents indexés
                         </span>
                         {canUseAdvancedSearch && (
-                            <span className="border border-[rgba(200,169,126,.35)] text-[#C8A97E] px-3 py-1.5 whitespace-nowrap">
+                            <span className="border border-[rgba(59,130,246,.35)] text-[#3b82f6] px-3 py-1.5 whitespace-nowrap">
                                 Recherche avancée active
                             </span>
                         )}
@@ -209,7 +209,7 @@ export default function Search() {
 
                 {/* Search bar */}
                 <div className="relative mb-2">
-                    <div className="flex border border-[var(--border)] bg-[var(--card)] focus-within:border-[#C8A97E] transition-colors">
+                    <div className="flex border border-[var(--border)] bg-[var(--card)] focus-within:border-[#3b82f6] transition-colors">
                         <div className="flex items-center px-3 sm:px-5 text-[var(--muted-foreground)] text-lg flex-shrink-0">⌕</div>
                         <input
                             ref={inputRef}
@@ -220,14 +220,14 @@ export default function Search() {
                             onFocus={() => query.length > 0 && setShowSuggest(true)}
                             onBlur={() => setTimeout(() => setShowSuggest(false), 150)}
                             placeholder="Rechercher un document, une référence, un auteur, un tag…"
-                            className="flex-1 bg-transparent text-[var(--foreground)] text-[14px] sm:text-[14px] font-mono py-3 sm:py-4 outline-none placeholder:text-[var(--muted-foreground)] placeholder:font-sans placeholder:italic tracking-wide"
+                            className="flex-1 bg-transparent text-[var(--foreground)] text-[14px] sm:text-[14px] font-sans py-3 sm:py-4 outline-none placeholder:text-[var(--muted-foreground)] placeholder:font-sans placeholder:italic tracking-wide"
                         />
                         {query && (
                             <button onClick={() => { setQuery(""); inputRef.current?.focus(); }}
-                                className="px-3 sm:px-4 text-[var(--muted-foreground)] hover:text-[#C8A97E] transition-colors text-lg">✕</button>
+                                className="px-3 sm:px-4 text-[var(--muted-foreground)] hover:text-[#3b82f6] transition-colors text-lg">✕</button>
                         )}
                         <button onClick={() => handleSearch()}
-                            className="bg-[#C8A97E] text-[var(--foreground)] px-4 sm:px-8 text-[14px] sm:text-[14px] tracking-[0.15em] hover:opacity-90 transition-opacity flex items-center gap-2 font-mono flex-shrink-0">
+                            className="bg-[#3b82f6] text-white px-4 sm:px-8 text-[14px] sm:text-[14px] tracking-[0.15em] hover:opacity-90 transition-opacity flex items-center gap-2 font-sans font-bold flex-shrink-0">
                             {loading ? (
                                 <span className="w-3 h-3 border border-[var(--foreground)] border-t-transparent rounded-full" style={{ animation: "spin .7s linear infinite" }} />
                             ) : "Rechercher"}
@@ -240,7 +240,7 @@ export default function Search() {
                             <div className="px-3 sm:px-4 pt-3 pb-1 text-[10px] text-[var(--muted-foreground)] tracking-[0.18em] uppercase">Suggestions</div>
                             {suggestions.filter((s: string) => s.toLowerCase().includes(query.toLowerCase())).map((s: string) => (
                                 <button key={s} onMouseDown={() => { setQuery(s); handleSearch(s); }}
-                                    className="w-full text-left px-3 sm:px-4 py-2 sm:py-2.5 text-[11px] sm:text-[12px] text-[var(--muted-foreground)] hover:text-[#C8A97E] hover:bg-[rgba(200,169,126,.05)] transition-all flex items-center gap-2 sm:gap-3">
+                                    className="w-full text-left px-3 sm:px-4 py-2 sm:py-2.5 text-[11px] sm:text-[12px] text-[var(--muted-foreground)] hover:text-[#3b82f6] hover:bg-[rgba(59,130,246,.05)] transition-all flex items-center gap-2 sm:gap-3">
                                     <span className="text-[var(--muted-foreground)] flex-shrink-0">⌕</span> <span className="truncate">{s}</span>
                                 </button>
                             ))}
@@ -249,7 +249,7 @@ export default function Search() {
                                     <div className="px-3 sm:px-4 pt-2 pb-1 text-[10px] text-[var(--muted-foreground)] tracking-[0.18em] uppercase border-t border-[var(--border)] mt-1">Récents</div>
                                     {recentSearches.filter((s: string) => s.includes(query.toLowerCase())).map((s: string) => (
                                         <button key={s} onMouseDown={() => { setQuery(s); handleSearch(s); }}
-                                            className="w-full text-left px-3 sm:px-4 py-2 sm:py-2.5 text-[11px] sm:text-[12px] text-[var(--muted-foreground)] hover:text-[#C8A97E] hover:bg-[rgba(200,169,126,.05)] transition-all flex items-center gap-2 sm:gap-3">
+                                            className="w-full text-left px-3 sm:px-4 py-2 sm:py-2.5 text-[11px] sm:text-[12px] text-[var(--muted-foreground)] hover:text-[#3b82f6] hover:bg-[rgba(59,130,246,.05)] transition-all flex items-center gap-2 sm:gap-3">
                                             <span className="text-[var(--foreground)] flex-shrink-0">↺</span> <span className="truncate">{s}</span>
                                         </button>
                                     ))}
@@ -265,7 +265,7 @@ export default function Search() {
                         <span className="text-[14px] text-[var(--muted-foreground)] tracking-widest uppercase">Récents :</span>
                         {recentSearches.map((s: string) => (
                             <button key={s} onClick={() => { setQuery(s); handleSearch(s); }}
-                                className="text-[14px] sm:text-[14px] border border-[var(--border)] px-2 sm:px-3 py-0.5 sm:py-1 text-[var(--muted-foreground)] hover:border-[#C8A97E] hover:text-[#C8A97E] transition-all tracking-wide">
+                                className="text-[14px] sm:text-[14px] border border-[var(--border)] px-2 sm:px-3 py-0.5 sm:py-1 text-[var(--muted-foreground)] hover:border-[#3b82f6] hover:text-[#3b82f6] transition-all tracking-wide">
                                 {s}
                             </button>
                         ))}
@@ -278,7 +278,7 @@ export default function Search() {
                     <aside className="w-full lg:w-56 flex-shrink-0 mb-6 lg:mb-0">
                         <div className="sticky top-6">
                             {!canUseAdvancedSearch && (
-                                <div className="mb-4 border border-[rgba(200,169,126,.2)] bg-[rgba(200,169,126,.05)] px-3 py-3 text-[14px] text-[#C8A97E] tracking-wide leading-relaxed">
+                                <div className="mb-4 border border-[rgba(59,130,246,.2)] bg-[rgba(59,130,246,.05)] px-3 py-3 text-[14px] text-[#3b82f6] tracking-wide leading-relaxed">
                                     Les filtres avancés sont réservés aux rôles autorisés, dont la Direction.
                                 </div>
                             )}
@@ -287,7 +287,7 @@ export default function Search() {
                                     <span className="text-[14px] sm:text-[14px] tracking-[0.2em] uppercase text-[var(--muted-foreground)]">Filtres</span>
                                     {activeFilters > 0 && (
                                         <button onClick={() => { setFilterCat(""); setFilterDept(""); setFilterFormat(""); setFilterStatus(""); setDateFrom(""); setDateTo(""); }}
-                                            className="text-[14px] text-[#C8A97E] hover:underline tracking-wide">
+                                            className="text-[14px] text-[#3b82f6] hover:underline tracking-wide">
                                             Réinitialiser ({activeFilters})
                                         </button>
                                     )}
@@ -343,13 +343,13 @@ export default function Search() {
                         {submitted && !loading && (
                             <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-0 sm:justify-between mb-5">
                                 <div className="text-[14px] sm:text-[14px] text-[var(--muted-foreground)] tracking-wide">
-                                    <span className="text-[#C8A97E] text-[14px] sm:text-[16px] font-['Playfair_Display'] font-bold">{results.length}</span>
+                                    <span className="text-[#3b82f6] text-[14px] sm:text-[16px] font-['Inter'] font-bold">{results.length}</span>
                                     <span className="mx-1 sm:mx-2">résultats pour</span>
                                     <span className="text-[var(--foreground)] truncate">« {initQuery} »</span>
                                 </div>
                                 <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
                                     <select value={sortBy} onChange={e => setSortBy(e.target.value)}
-                                        className="bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] text-[10px] sm:text-[11px] font-mono px-2 sm:px-3 py-1.5 outline-none focus:border-[#C8A97E] transition-colors">
+                                        className="bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] text-[10px] sm:text-[11px] font-sans px-2 sm:px-3 py-1.5 outline-none focus:border-[#3b82f6] transition-colors">
                                         <option value="pertinence">Pertinence</option>
                                         <option value="date-desc">Date ↓</option>
                                         <option value="date-asc">Date ↑</option>
@@ -357,9 +357,9 @@ export default function Search() {
                                     </select>
                                     <div className="flex border border-[var(--border)]">
                                         <button onClick={() => setViewMode("list")} className="px-2 sm:px-3 py-1.5 text-sm transition-colors"
-                                            style={{ background: viewMode === "list" ? "rgba(200,169,126,.1)" : "transparent", color: viewMode === "list" ? "#C8A97E" : "var(--muted-foreground)" }}>☰</button>
+                                            style={{ background: viewMode === "list" ? "rgba(59,130,246,.1)" : "transparent", color: viewMode === "list" ? "#3b82f6" : "var(--muted-foreground)" }}>☰</button>
                                         <button onClick={() => setViewMode("grid")} className="px-2 sm:px-3 py-1.5 text-sm transition-colors"
-                                            style={{ background: viewMode === "grid" ? "rgba(200,169,126,.1)" : "transparent", color: viewMode === "grid" ? "#C8A97E" : "var(--muted-foreground)" }}>⊞</button>
+                                            style={{ background: viewMode === "grid" ? "rgba(59,130,246,.1)" : "transparent", color: viewMode === "grid" ? "#3b82f6" : "var(--muted-foreground)" }}>⊞</button>
                                     </div>
                                 </div>
                             </div>
@@ -368,7 +368,7 @@ export default function Search() {
                         {/* Loading */}
                         {loading && (
                             <div className="flex flex-col items-center justify-center py-16 sm:py-24 gap-3 sm:gap-4">
-                                <div className="w-6 h-6 sm:w-8 sm:h-8 border-2 border-[#C8A97E] border-t-transparent rounded-full" style={{ animation: "spin .8s linear infinite" }} />
+                                <div className="w-6 h-6 sm:w-8 sm:h-8 border-2 border-[#3b82f6] border-t-transparent rounded-full" style={{ animation: "spin .8s linear infinite" }} />
                                 <p className="text-[11px] sm:text-[12px] text-[var(--muted-foreground)] tracking-widest">Recherche en cours…</p>
                             </div>
                         )}
@@ -424,7 +424,7 @@ function FilterBlock({ title, children }: { title: string; children: React.React
     return (
         <div className="mb-4 sm:mb-5 border-b border-[var(--border)] pb-4 sm:pb-5 last:border-0 last:pb-0">
             <button onClick={() => setOpen(v => !v)} className="flex items-center justify-between w-full mb-2 sm:mb-3 group">
-                <span className="text-[14px] sm:text-[14px] tracking-[0.18em] uppercase text-[var(--muted-foreground)] group-hover:text-[#C8A97E] transition-colors">{title}</span>
+                <span className="text-[14px] sm:text-[14px] tracking-[0.18em] uppercase text-[var(--muted-foreground)] group-hover:text-[#3b82f6] transition-colors">{title}</span>
                 <span className="text-[var(--muted-foreground)] text-lg flex-shrink-0">{open ? "−" : "+"}</span>
             </button>
             {open && <div className="flex flex-col gap-0.5">{children}</div>}
@@ -435,9 +435,9 @@ function FilterBlock({ title, children }: { title: string; children: React.React
 function FilterItem({ label, active, onClick, color }: { label: string; active: boolean; onClick: () => void; color?: string }) {
     return (
         <button onClick={onClick} className="flex items-center gap-2 py-1.5 px-2 text-left w-full transition-all group text-[10px] sm:text-[11px]"
-            style={{ background: active ? "rgba(200,169,126,.08)" : "transparent", borderLeft: active ? "2px solid #C8A97E" : "2px solid transparent" }}>
-            <span className="tracking-wide truncate" style={{ color: active ? "#C8A97E" : color || "var(--muted-foreground)" }}>{label}</span>
-            {active && <span className="ml-auto text-[#C8A97E] text-[13px] flex-shrink-0">✓</span>}
+            style={{ background: active ? "rgba(59,130,246,.08)" : "transparent", borderLeft: active ? "2px solid #3b82f6" : "2px solid transparent" }}>
+            <span className="tracking-wide truncate" style={{ color: active ? "#3b82f6" : color || "var(--muted-foreground)" }}>{label}</span>
+            {active && <span className="ml-auto text-[#3b82f6] text-[13px] flex-shrink-0">✓</span>}
         </button>
     );
 }

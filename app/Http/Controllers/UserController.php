@@ -278,7 +278,7 @@ class UserController extends Controller
         $headers = !empty($rows) ? array_keys($rows[0]) : [];
 
         $thHtml = implode('', array_map(
-            fn($h) => "<th style=\"background:#1e1e1e;color:#C8A97E;padding:5px 8px;text-align:left;font-size:9px;letter-spacing:1px;border:1px solid #2a2a2a;white-space:nowrap\">" . htmlspecialchars($h) . "</th>",
+            fn($h) => "<th style=\"background:#1e1e1e;color:#3b82f6;padding:5px 8px;text-align:left;font-size:9px;letter-spacing:1px;border:1px solid #2a2a2a;white-space:nowrap\">" . htmlspecialchars($h) . "</th>",
             $headers
         ));
 
@@ -327,7 +327,7 @@ class UserController extends Controller
 </style>
 </head>
 <body>
-  <p style="font-size:16pt;color:#C8A97E;letter-spacing:3px;margin:0 0 2px 0;font-weight:bold">ARCHIVAL-X</p>
+  <p style="font-size:16pt;color:#3b82f6;letter-spacing:3px;margin:0 0 2px 0;font-weight:bold">ARCHIVAL-X</p>
   <p style="font-size:8pt;color:#666;letter-spacing:1px;margin:0 0 12px 0">JOURNAL D'ACTIVITÉ — Exporté le {$date}</p>
   <table>
     <thead><tr>{$thHtml}</tr></thead>

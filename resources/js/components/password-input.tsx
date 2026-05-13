@@ -15,9 +15,9 @@ export default function PasswordInput({
             <input
                 type={showPassword ? 'text' : 'password'}
                 className={cn(
-                    'w-full bg-[#0a0a0a] border border-[#2a2a2a] text-[#f5f5f0] placeholder:text-[#333]',
-                    'px-3 py-2.5 pr-10 text-[12px] font-mono tracking-wide outline-none',
-                    'focus:border-[#C8A97E] transition-colors rounded-none',
+                    'w-full bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)]',
+                    'px-3 py-2.5 pr-10 text-[12px] font-sans tracking-wide outline-none',
+                    'focus:border-[#3b82f6] transition-colors rounded-none',
                     className,
                 )}
                 ref={ref}
@@ -26,7 +26,7 @@ export default function PasswordInput({
             <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
-                className="absolute inset-y-0 right-0 flex items-center px-3 text-[#555] hover:text-[#C8A97E] transition-colors outline-none"
+                className="absolute inset-y-0 right-0 flex items-center px-3 text-[var(--muted-foreground)] hover:text-[#3b82f6] transition-colors outline-none"
                 aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
                 tabIndex={-1}
             >

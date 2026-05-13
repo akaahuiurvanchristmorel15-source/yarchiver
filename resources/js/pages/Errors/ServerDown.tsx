@@ -37,7 +37,7 @@ function DisconnectedCanvas() {
             glitch: number; glitchTimer: number;
         }
 
-        const colors = ["#C8A97E", "#7E9BC8", "#C87E9B", "var(--muted-foreground)"];
+        const colors = ["#3b82f6", "#6366f1", "#8b5cf6", "var(--muted-foreground)"];
         const particles: Particle[] = Array.from({ length: 20 }, () => ({
             x: Math.random() * window.innerWidth,
             y: Math.random() * window.innerHeight,
@@ -190,13 +190,13 @@ function RetryCountdown({ seconds, onRetry }: { seconds: number; onRetry: () => 
             <div className="relative w-14 h-14">
                 <svg viewBox="0 0 56 56" className="w-full h-full -rotate-90">
                     <circle cx="28" cy="28" r="24" fill="none" stroke="var(--border)" strokeWidth="2" />
-                    <circle cx="28" cy="28" r="24" fill="none" stroke="#C8A97E" strokeWidth="2"
+                    <circle cx="28" cy="28" r="24" fill="none" stroke="#3b82f6" strokeWidth="2"
                         strokeDasharray={`${2 * Math.PI * 24}`}
                         strokeDashoffset={`${2 * Math.PI * 24 * (1 - pct / 100)}`}
                         style={{ transition: "stroke-dashoffset 1s linear" }} />
                 </svg>
                 <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="text-[13px] text-[#C8A97E] font-mono">{remaining}</span>
+                    <span className="text-[13px] text-[#3b82f6] font-sans font-bold">{remaining}</span>
                 </div>
             </div>
             <span className="text-[10px] text-[var(--muted-foreground)] tracking-[0.2em] uppercase">
@@ -279,7 +279,7 @@ export default function ServerDown() {
                 {/* Nav */}
                 <nav className="relative z-10 flex justify-between items-center px-6 md:px-14 py-6 border-b border-[var(--border)]">
                     <div className="flex items-center gap-3">
-                        <span className="text-xl" style={{ color: "#C8A97E" }}>◈</span>
+                        <span className="text-xl" style={{ color: "#3b82f6" }}>◈</span>
                         <span className="text-base tracking-[0.22em] text-[var(--foreground)]">BADGR</span>
                     </div>
                     <div className="flex items-center gap-2 text-[10px] text-[var(--muted-foreground)] tracking-[0.18em] uppercase">
@@ -312,7 +312,7 @@ export default function ServerDown() {
                                 style={{
                                     fontSize: "clamp(80px, 18vw, 130px)",
                                     color: "transparent",
-                                    WebkitTextStroke: "1px #C8A97E",
+                                    WebkitTextStroke: "1px #3b82f6",
                                     opacity: 0.15,
                                     letterSpacing: "-4px",
                                     animation: "glitch1 3.5s infinite",
@@ -345,10 +345,10 @@ export default function ServerDown() {
                         {/* Title */}
                         <h1
                             className="text-[clamp(22px,4vw,30px)] font-bold leading-tight text-center mb-3"
-                            style={{ fontFamily: "'Playfair Display', serif" }}
+                            style={{ fontFamily: "'Inter', sans-serif" }}
                         >
                             Le serveur est{" "}
-                            <em className="italic text-[#C8A97E]">
+                            <em className="not-italic text-[#3b82f6]">
                                 <GlitchText text="indisponible" />
                             </em>
                         </h1>
@@ -375,10 +375,10 @@ export default function ServerDown() {
                         {/* Actions */}
                         <div className="w-full flex flex-col items-center gap-5">
                             {/* Manual retry */}
-                            <button
+                             <button
                                 onClick={handleRetry}
                                 disabled={retrying}
-                                className="w-full flex items-center justify-center gap-3 bg-[#C8A97E] text-[var(--background)] text-[11px] tracking-[0.15em] py-4 font-mono hover:opacity-90 active:opacity-80 transition-opacity disabled:opacity-60"
+                                className="w-full flex items-center justify-center gap-3 bg-[#3b82f6] text-white text-[11px] tracking-[0.15em] py-4 font-sans font-bold hover:opacity-90 active:opacity-80 transition-opacity disabled:opacity-60"
                             >
                                 {retrying ? (
                                     <>
@@ -404,13 +404,13 @@ export default function ServerDown() {
                             <div className="flex gap-4 w-full">
                                 <a
                                     href="/"
-                                    className="flex-1 flex items-center justify-center gap-2 border border-[var(--border)] text-[var(--muted-foreground)] text-[11px] tracking-widest py-3 hover:border-[#C8A97E] hover:text-[#C8A97E] transition-all"
+                                    className="flex-1 flex items-center justify-center gap-2 border border-[var(--border)] text-[var(--muted-foreground)] text-[11px] tracking-widest py-3 hover:border-[#3b82f6] hover:text-[#3b82f6] transition-all"
                                 >
                                     ← Accueil
                                 </a>
                                 <a
                                     href="mailto:support@ya-consulting.ci"
-                                    className="flex-1 flex items-center justify-center gap-2 border border-[var(--border)] text-[var(--muted-foreground)] text-[11px] tracking-widest py-3 hover:border-[#C8A97E] hover:text-[#C8A97E] transition-all"
+                                    className="flex-1 flex items-center justify-center gap-2 border border-[var(--border)] text-[var(--muted-foreground)] text-[11px] tracking-widest py-3 hover:border-[#3b82f6] hover:text-[#3b82f6] transition-all"
                                 >
                                     ✉ Contacter le support
                                 </a>
@@ -420,7 +420,7 @@ export default function ServerDown() {
                         {/* Incident info */}
                         <div className="w-full mt-6 border border-[var(--border)] bg-[var(--input)] px-5 py-4">
                             <div className="flex items-start gap-3">
-                                <span className="text-[#C8A97E] text-lg flex-shrink-0 mt-0.5">◈</span>
+                                 <span className="text-[#3b82f6] text-lg flex-shrink-0 mt-0.5">◈</span>
                                 <div>
                                     <div className="text-[11px] text-[var(--foreground)] tracking-wide mb-1">Incident en cours</div>
                                     <div className="text-[11px] text-[var(--muted-foreground)] leading-relaxed tracking-wide">
@@ -442,7 +442,7 @@ export default function ServerDown() {
 
                 {/* Footer */}
                 <footer className="relative z-10 flex items-center justify-between px-6 md:px-14 py-5 border-t border-[var(--border)]">
-                    <span className="text-[11px] tracking-[0.2em] text-[#C8A97E]">◈ BADGR</span>
+                     <span className="text-[11px] tracking-[0.2em] text-[#3b82f6]">◈ ARCHIVAL-X</span>
                     <span className="text-[10px] text-[var(--foreground)] tracking-wide">© 2025 YA Consulting</span>
                 </footer>
 
@@ -450,8 +450,8 @@ export default function ServerDown() {
                 <div className="fixed bottom-0 left-0 right-0 h-px z-20"
                     style={{ background: "linear-gradient(90deg, transparent, rgba(224,80,80,.3), transparent)" }} />
 
-                <style>{`
-                    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Mono:wght@300;400&display=swap');
+                 <style>{`
+                    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
                     @keyframes spin  { to { transform: rotate(360deg); } }
                     @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:.2; } }
