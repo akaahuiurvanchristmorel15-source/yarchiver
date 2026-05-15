@@ -82,7 +82,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
  * @see app/Http/Controllers/RoleController.php:21
  * @route '/roles/{role}/permissions'
  */
-export const updatePermissions = (args: { role: string | { name: string } } | [role: string | { name: string } ] | string | { name: string }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+export const updatePermissions = (args: { role: string | number | { name: string | number } } | [role: string | number | { name: string | number } ] | string | number | { name: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: updatePermissions.url(args, options),
     method: 'put',
 })
@@ -97,7 +97,7 @@ updatePermissions.definition = {
  * @see app/Http/Controllers/RoleController.php:21
  * @route '/roles/{role}/permissions'
  */
-updatePermissions.url = (args: { role: string | { name: string } } | [role: string | { name: string } ] | string | { name: string }, options?: RouteQueryOptions) => {
+updatePermissions.url = (args: { role: string | number | { name: string | number } } | [role: string | number | { name: string | number } ] | string | number | { name: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { role: args }
     }
@@ -130,7 +130,7 @@ updatePermissions.url = (args: { role: string | { name: string } } | [role: stri
  * @see app/Http/Controllers/RoleController.php:21
  * @route '/roles/{role}/permissions'
  */
-updatePermissions.put = (args: { role: string | { name: string } } | [role: string | { name: string } ] | string | { name: string }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+updatePermissions.put = (args: { role: string | number | { name: string | number } } | [role: string | number | { name: string | number } ] | string | number | { name: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: updatePermissions.url(args, options),
     method: 'put',
 })
@@ -140,7 +140,7 @@ updatePermissions.put = (args: { role: string | { name: string } } | [role: stri
  * @see app/Http/Controllers/RoleController.php:21
  * @route '/roles/{role}/permissions'
  */
-    const updatePermissionsForm = (args: { role: string | { name: string } } | [role: string | { name: string } ] | string | { name: string }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const updatePermissionsForm = (args: { role: string | number | { name: string | number } } | [role: string | number | { name: string | number } ] | string | number | { name: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: updatePermissions.url(args, {
                     [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                         _method: 'PUT',
@@ -155,7 +155,7 @@ updatePermissions.put = (args: { role: string | { name: string } } | [role: stri
  * @see app/Http/Controllers/RoleController.php:21
  * @route '/roles/{role}/permissions'
  */
-        updatePermissionsForm.put = (args: { role: string | { name: string } } | [role: string | { name: string } ] | string | { name: string }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        updatePermissionsForm.put = (args: { role: string | number | { name: string | number } } | [role: string | number | { name: string | number } ] | string | number | { name: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: updatePermissions.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'PUT',

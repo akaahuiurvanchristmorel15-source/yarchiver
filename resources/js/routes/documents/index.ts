@@ -294,7 +294,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
  * @see app/Http/Controllers/DocumentController.php:369
  * @route '/documents/{document}'
  */
-export const show = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const show = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: show.url(args, options),
     method: 'get',
 })
@@ -309,7 +309,7 @@ show.definition = {
  * @see app/Http/Controllers/DocumentController.php:369
  * @route '/documents/{document}'
  */
-show.url = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+show.url = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { document: args }
     }
@@ -342,7 +342,7 @@ show.url = (args: { document: number | { id: number } } | [document: number | { 
  * @see app/Http/Controllers/DocumentController.php:369
  * @route '/documents/{document}'
  */
-show.get = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+show.get = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: show.url(args, options),
     method: 'get',
 })
@@ -351,7 +351,7 @@ show.get = (args: { document: number | { id: number } } | [document: number | { 
  * @see app/Http/Controllers/DocumentController.php:369
  * @route '/documents/{document}'
  */
-show.head = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+show.head = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: show.url(args, options),
     method: 'head',
 })
@@ -361,7 +361,7 @@ show.head = (args: { document: number | { id: number } } | [document: number | {
  * @see app/Http/Controllers/DocumentController.php:369
  * @route '/documents/{document}'
  */
-    const showForm = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const showForm = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: show.url(args, options),
         method: 'get',
     })
@@ -371,7 +371,7 @@ show.head = (args: { document: number | { id: number } } | [document: number | {
  * @see app/Http/Controllers/DocumentController.php:369
  * @route '/documents/{document}'
  */
-        showForm.get = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        showForm.get = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: show.url(args, options),
             method: 'get',
         })
@@ -380,7 +380,7 @@ show.head = (args: { document: number | { id: number } } | [document: number | {
  * @see app/Http/Controllers/DocumentController.php:369
  * @route '/documents/{document}'
  */
-        showForm.head = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        showForm.head = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: show.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -396,7 +396,7 @@ show.head = (args: { document: number | { id: number } } | [document: number | {
  * @see app/Http/Controllers/DocumentController.php:502
  * @route '/documents/{document}/edit'
  */
-export const edit = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const edit = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: edit.url(args, options),
     method: 'get',
 })
@@ -411,7 +411,7 @@ edit.definition = {
  * @see app/Http/Controllers/DocumentController.php:502
  * @route '/documents/{document}/edit'
  */
-edit.url = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+edit.url = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { document: args }
     }
@@ -444,7 +444,7 @@ edit.url = (args: { document: number | { id: number } } | [document: number | { 
  * @see app/Http/Controllers/DocumentController.php:502
  * @route '/documents/{document}/edit'
  */
-edit.get = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+edit.get = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: edit.url(args, options),
     method: 'get',
 })
@@ -453,7 +453,7 @@ edit.get = (args: { document: number | { id: number } } | [document: number | { 
  * @see app/Http/Controllers/DocumentController.php:502
  * @route '/documents/{document}/edit'
  */
-edit.head = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+edit.head = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: edit.url(args, options),
     method: 'head',
 })
@@ -463,7 +463,7 @@ edit.head = (args: { document: number | { id: number } } | [document: number | {
  * @see app/Http/Controllers/DocumentController.php:502
  * @route '/documents/{document}/edit'
  */
-    const editForm = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const editForm = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: edit.url(args, options),
         method: 'get',
     })
@@ -473,7 +473,7 @@ edit.head = (args: { document: number | { id: number } } | [document: number | {
  * @see app/Http/Controllers/DocumentController.php:502
  * @route '/documents/{document}/edit'
  */
-        editForm.get = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        editForm.get = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: edit.url(args, options),
             method: 'get',
         })
@@ -482,7 +482,7 @@ edit.head = (args: { document: number | { id: number } } | [document: number | {
  * @see app/Http/Controllers/DocumentController.php:502
  * @route '/documents/{document}/edit'
  */
-        editForm.head = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        editForm.head = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: edit.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -498,7 +498,7 @@ edit.head = (args: { document: number | { id: number } } | [document: number | {
  * @see app/Http/Controllers/DocumentController.php:516
  * @route '/documents/{document}'
  */
-export const update = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+export const update = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: update.url(args, options),
     method: 'put',
 })
@@ -513,7 +513,7 @@ update.definition = {
  * @see app/Http/Controllers/DocumentController.php:516
  * @route '/documents/{document}'
  */
-update.url = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+update.url = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { document: args }
     }
@@ -546,7 +546,7 @@ update.url = (args: { document: number | { id: number } } | [document: number | 
  * @see app/Http/Controllers/DocumentController.php:516
  * @route '/documents/{document}'
  */
-update.put = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+update.put = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: update.url(args, options),
     method: 'put',
 })
@@ -555,7 +555,7 @@ update.put = (args: { document: number | { id: number } } | [document: number | 
  * @see app/Http/Controllers/DocumentController.php:516
  * @route '/documents/{document}'
  */
-update.patch = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+update.patch = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
     url: update.url(args, options),
     method: 'patch',
 })
@@ -565,7 +565,7 @@ update.patch = (args: { document: number | { id: number } } | [document: number 
  * @see app/Http/Controllers/DocumentController.php:516
  * @route '/documents/{document}'
  */
-    const updateForm = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const updateForm = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: update.url(args, {
                     [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                         _method: 'PUT',
@@ -580,7 +580,7 @@ update.patch = (args: { document: number | { id: number } } | [document: number 
  * @see app/Http/Controllers/DocumentController.php:516
  * @route '/documents/{document}'
  */
-        updateForm.put = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        updateForm.put = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: update.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'PUT',
@@ -594,7 +594,7 @@ update.patch = (args: { document: number | { id: number } } | [document: number 
  * @see app/Http/Controllers/DocumentController.php:516
  * @route '/documents/{document}'
  */
-        updateForm.patch = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        updateForm.patch = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: update.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'PATCH',
@@ -610,7 +610,7 @@ update.patch = (args: { document: number | { id: number } } | [document: number 
  * @see app/Http/Controllers/DocumentController.php:567
  * @route '/documents/{document}'
  */
-export const destroy = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+export const destroy = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
     method: 'delete',
 })
@@ -625,7 +625,7 @@ destroy.definition = {
  * @see app/Http/Controllers/DocumentController.php:567
  * @route '/documents/{document}'
  */
-destroy.url = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+destroy.url = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { document: args }
     }
@@ -658,7 +658,7 @@ destroy.url = (args: { document: number | { id: number } } | [document: number |
  * @see app/Http/Controllers/DocumentController.php:567
  * @route '/documents/{document}'
  */
-destroy.delete = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+destroy.delete = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
     method: 'delete',
 })
@@ -668,7 +668,7 @@ destroy.delete = (args: { document: number | { id: number } } | [document: numbe
  * @see app/Http/Controllers/DocumentController.php:567
  * @route '/documents/{document}'
  */
-    const destroyForm = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const destroyForm = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: destroy.url(args, {
                     [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                         _method: 'DELETE',
@@ -683,7 +683,7 @@ destroy.delete = (args: { document: number | { id: number } } | [document: numbe
  * @see app/Http/Controllers/DocumentController.php:567
  * @route '/documents/{document}'
  */
-        destroyForm.delete = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        destroyForm.delete = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: destroy.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'DELETE',
@@ -699,7 +699,7 @@ destroy.delete = (args: { document: number | { id: number } } | [document: numbe
  * @see app/Http/Controllers/DocumentController.php:403
  * @route '/documents/{document}/view'
  */
-export const view = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const view = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: view.url(args, options),
     method: 'get',
 })
@@ -714,7 +714,7 @@ view.definition = {
  * @see app/Http/Controllers/DocumentController.php:403
  * @route '/documents/{document}/view'
  */
-view.url = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+view.url = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { document: args }
     }
@@ -747,7 +747,7 @@ view.url = (args: { document: number | { id: number } } | [document: number | { 
  * @see app/Http/Controllers/DocumentController.php:403
  * @route '/documents/{document}/view'
  */
-view.get = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+view.get = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: view.url(args, options),
     method: 'get',
 })
@@ -756,7 +756,7 @@ view.get = (args: { document: number | { id: number } } | [document: number | { 
  * @see app/Http/Controllers/DocumentController.php:403
  * @route '/documents/{document}/view'
  */
-view.head = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+view.head = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: view.url(args, options),
     method: 'head',
 })
@@ -766,7 +766,7 @@ view.head = (args: { document: number | { id: number } } | [document: number | {
  * @see app/Http/Controllers/DocumentController.php:403
  * @route '/documents/{document}/view'
  */
-    const viewForm = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const viewForm = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: view.url(args, options),
         method: 'get',
     })
@@ -776,7 +776,7 @@ view.head = (args: { document: number | { id: number } } | [document: number | {
  * @see app/Http/Controllers/DocumentController.php:403
  * @route '/documents/{document}/view'
  */
-        viewForm.get = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        viewForm.get = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: view.url(args, options),
             method: 'get',
         })
@@ -785,7 +785,7 @@ view.head = (args: { document: number | { id: number } } | [document: number | {
  * @see app/Http/Controllers/DocumentController.php:403
  * @route '/documents/{document}/view'
  */
-        viewForm.head = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        viewForm.head = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: view.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -801,7 +801,7 @@ view.head = (args: { document: number | { id: number } } | [document: number | {
  * @see app/Http/Controllers/DocumentController.php:441
  * @route '/documents/{document}/viewer'
  */
-export const viewer = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const viewer = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: viewer.url(args, options),
     method: 'get',
 })
@@ -816,7 +816,7 @@ viewer.definition = {
  * @see app/Http/Controllers/DocumentController.php:441
  * @route '/documents/{document}/viewer'
  */
-viewer.url = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+viewer.url = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { document: args }
     }
@@ -849,7 +849,7 @@ viewer.url = (args: { document: number | { id: number } } | [document: number | 
  * @see app/Http/Controllers/DocumentController.php:441
  * @route '/documents/{document}/viewer'
  */
-viewer.get = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+viewer.get = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: viewer.url(args, options),
     method: 'get',
 })
@@ -858,7 +858,7 @@ viewer.get = (args: { document: number | { id: number } } | [document: number | 
  * @see app/Http/Controllers/DocumentController.php:441
  * @route '/documents/{document}/viewer'
  */
-viewer.head = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+viewer.head = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: viewer.url(args, options),
     method: 'head',
 })
@@ -868,7 +868,7 @@ viewer.head = (args: { document: number | { id: number } } | [document: number |
  * @see app/Http/Controllers/DocumentController.php:441
  * @route '/documents/{document}/viewer'
  */
-    const viewerForm = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const viewerForm = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: viewer.url(args, options),
         method: 'get',
     })
@@ -878,7 +878,7 @@ viewer.head = (args: { document: number | { id: number } } | [document: number |
  * @see app/Http/Controllers/DocumentController.php:441
  * @route '/documents/{document}/viewer'
  */
-        viewerForm.get = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        viewerForm.get = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: viewer.url(args, options),
             method: 'get',
         })
@@ -887,7 +887,7 @@ viewer.head = (args: { document: number | { id: number } } | [document: number |
  * @see app/Http/Controllers/DocumentController.php:441
  * @route '/documents/{document}/viewer'
  */
-        viewerForm.head = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        viewerForm.head = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: viewer.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
@@ -903,7 +903,7 @@ viewer.head = (args: { document: number | { id: number } } | [document: number |
  * @see app/Http/Controllers/DocumentController.php:654
  * @route '/documents/{document}/verify-password'
  */
-export const verifyPassword = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const verifyPassword = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: verifyPassword.url(args, options),
     method: 'post',
 })
@@ -918,7 +918,7 @@ verifyPassword.definition = {
  * @see app/Http/Controllers/DocumentController.php:654
  * @route '/documents/{document}/verify-password'
  */
-verifyPassword.url = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+verifyPassword.url = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { document: args }
     }
@@ -951,7 +951,7 @@ verifyPassword.url = (args: { document: number | { id: number } } | [document: n
  * @see app/Http/Controllers/DocumentController.php:654
  * @route '/documents/{document}/verify-password'
  */
-verifyPassword.post = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+verifyPassword.post = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: verifyPassword.url(args, options),
     method: 'post',
 })
@@ -961,7 +961,7 @@ verifyPassword.post = (args: { document: number | { id: number } } | [document: 
  * @see app/Http/Controllers/DocumentController.php:654
  * @route '/documents/{document}/verify-password'
  */
-    const verifyPasswordForm = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    const verifyPasswordForm = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: verifyPassword.url(args, options),
         method: 'post',
     })
@@ -971,7 +971,7 @@ verifyPassword.post = (args: { document: number | { id: number } } | [document: 
  * @see app/Http/Controllers/DocumentController.php:654
  * @route '/documents/{document}/verify-password'
  */
-        verifyPasswordForm.post = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        verifyPasswordForm.post = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: verifyPassword.url(args, options),
             method: 'post',
         })
@@ -982,7 +982,7 @@ verifyPassword.post = (args: { document: number | { id: number } } | [document: 
  * @see app/Http/Controllers/DocumentController.php:631
  * @route '/documents/{document}/integrity'
  */
-export const integrity = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const integrity = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: integrity.url(args, options),
     method: 'get',
 })
@@ -997,7 +997,7 @@ integrity.definition = {
  * @see app/Http/Controllers/DocumentController.php:631
  * @route '/documents/{document}/integrity'
  */
-integrity.url = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+integrity.url = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { document: args }
     }
@@ -1030,7 +1030,7 @@ integrity.url = (args: { document: number | { id: number } } | [document: number
  * @see app/Http/Controllers/DocumentController.php:631
  * @route '/documents/{document}/integrity'
  */
-integrity.get = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+integrity.get = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: integrity.url(args, options),
     method: 'get',
 })
@@ -1039,7 +1039,7 @@ integrity.get = (args: { document: number | { id: number } } | [document: number
  * @see app/Http/Controllers/DocumentController.php:631
  * @route '/documents/{document}/integrity'
  */
-integrity.head = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+integrity.head = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: integrity.url(args, options),
     method: 'head',
 })
@@ -1049,7 +1049,7 @@ integrity.head = (args: { document: number | { id: number } } | [document: numbe
  * @see app/Http/Controllers/DocumentController.php:631
  * @route '/documents/{document}/integrity'
  */
-    const integrityForm = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    const integrityForm = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: integrity.url(args, options),
         method: 'get',
     })
@@ -1059,7 +1059,7 @@ integrity.head = (args: { document: number | { id: number } } | [document: numbe
  * @see app/Http/Controllers/DocumentController.php:631
  * @route '/documents/{document}/integrity'
  */
-        integrityForm.get = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        integrityForm.get = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: integrity.url(args, options),
             method: 'get',
         })
@@ -1068,7 +1068,7 @@ integrity.head = (args: { document: number | { id: number } } | [document: numbe
  * @see app/Http/Controllers/DocumentController.php:631
  * @route '/documents/{document}/integrity'
  */
-        integrityForm.head = (args: { document: number | { id: number } } | [document: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        integrityForm.head = (args: { document: string | number | { id: string | number } } | [document: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: integrity.url(args, {
                         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
                             _method: 'HEAD',
